@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Bryce Henthorn | Product Designer, Windows AI",
+  title: "Bryce Henthorn | Senior Product Designer, Windows AI",
   description:
     "Designing human-AI systems at enterprise scale in Windows. Product designer focused on interaction architecture, ambient agents, and scalable system design.",
   icons: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     apple: "/images/projects/favicons/Favicon-Light.png",
   },
   openGraph: {
-    title: "Bryce Henthorn | Product Designer, Windows AI",
+    title: "Bryce Henthorn | Senior Product Designer, Windows AI",
     description:
       "Designing human-AI systems at enterprise scale in Windows. Product designer focused on interaction architecture, ambient agents, and scalable system design.",
     type: "website",

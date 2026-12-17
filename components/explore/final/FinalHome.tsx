@@ -29,7 +29,7 @@ export function FinalHome({ concept, publicMode = false, projects = PROJECTS }: 
         <Artwork key={hero} kind={hero} presentation="finalist" />
         <div className="fn-hero-scrim" aria-hidden="true" />
         <div className="fn-home-copy">
-          <p className="fn-label">{PERSON.location} / Microsoft / Product design</p>
+          <p className="fn-label">{PERSON.location} / Microsoft / Senior Product Designer</p>
           <RevealWords as="h1" id="fn-home-title" className="fn-home-title" text={PERSON.statement} />
           <p className="fn-intro">{PERSON.secondary}</p>
           {!publicMode && <a className="fn-work-cue" href="#work">Selected work <span aria-hidden="true">↓</span></a>}

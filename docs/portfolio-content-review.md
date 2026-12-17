@@ -49,6 +49,9 @@ The same stable request ID is used on the page and in the registry.
 
 ### AGENTS-M01 — Two agents, one shared contract
 
+> **Retired on-page, December 2026.** Agents in Windows now runs overview, three decisions and outcome; Microsoft's "Windows: Evolving the OS for People and Agents" video (`agents-people-and-agents`) takes this slot under Decision 3. The registry entry stays so the brief is not lost.
+
+
 - **Priority / location:** P1, `/agents-in-windows#constraints`, beside the
   existing multi-agent desktop composition.
 - **Kind / status:** Shell recording; requested.
@@ -74,6 +77,9 @@ The same stable request ID is used on the page and in the registry.
 - **Fallback:** Author-supplied exploration narrative beside the three taskbar images, not a substitute for original evaluation evidence or a one-to-one illustration of the three destinations.
 
 ### RECALL-M01 — The same query, two ranking treatments
+
+> **Retired on-page, December 2026.** Recall now runs overview, three decisions and outcome; Decision 1 carries the separated-results argument with the provenance figure, so the slot was cut. The registry entry stays so the brief is not lost.
+
 
 - **Priority / location:** P1, `/recall#cards`.
 - **Kind / status:** Matched Figma exports; requested.

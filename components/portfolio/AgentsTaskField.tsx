@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react"
 import "../../app/portfolio-task-field.css"
 
 const tasks = [
-  { id: "github", label: "Implement accordian", provider: "GitHub", icon: "/assets/agents/Github.png", width: 29, height: 29 },
+  { id: "github", label: "Implement accordion", provider: "GitHub", icon: "/assets/agents/Github.png", width: 29, height: 29 },
   { id: "outreach", label: "New client outreach", provider: "Outreach agent", icon: "outreach.svg", width: 24, height: 24 },
   { id: "ticket", label: "Respond to ticket #412", provider: "Ticket agent", icon: "ticket.png", width: 24, height: 24 },
   { id: "finance", label: "Create spreadsheet", provider: "Finance agent", icon: "finance.svg", width: 27.9167, height: 27.9167 },

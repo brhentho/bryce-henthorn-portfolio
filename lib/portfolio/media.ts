@@ -78,6 +78,31 @@ export const PORTFOLIO_MEDIA: Record<string, MediaItem> = {
     width: 1661, height: 935,
     caption: "Public presentation of Agents in Windows. An announcement milestone, separate from availability or measured outcomes.",
   },
+  "agents-ignite-demo": {
+    kind: "youtube", title: "Ask Copilot and Agents on Windows Taskbar",
+    videoId: "C37UQU6L6_o", poster: "/images/agents/video-ignite-taskbar-poster.jpg",
+    width: 1280, height: 720,
+    caption: "Agents on the taskbar, shown at Microsoft Ignite, November 2025. Video: Microsoft.",
+  },
+  "agents-people-and-agents": {
+    kind: "youtube", title: "Windows: Evolving the OS for People and Agents",
+    videoId: "wbpfbL3_C3g", poster: "/images/agents/video-people-and-agents-poster.jpg",
+    width: 1280, height: 720,
+    caption: "Several agents running at once, each with its own state on the taskbar. Video: Microsoft.",
+  },
+  "agents-insider-researcher": {
+    kind: "image", title: "Researcher progress on taskbar hover",
+    src: "/images/agents/insider-researcher-hover.png",
+    alt: "Windows 11 taskbar hover card for Researcher: three finished research steps and a fourth in progress, above the Researcher icon with a progress bar.",
+    width: 1310, height: 820,
+    caption: "Researcher on the taskbar in the Windows Insider build, December 19, 2025. Image: Microsoft.",
+  },
+  "recall-copilot-plus-pcs": {
+    kind: "youtube", title: "Introducing Copilot+ PCs",
+    videoId: "5JmkWJNng2I", poster: "/images/recall/video-copilot-plus-pcs-poster.jpg",
+    width: 1280, height: 720,
+    caption: "Microsoft introduces Copilot+ PCs and Recall, May 2024. Video: Microsoft.",
+  },
   "recall-model": {
     kind: "image", title: "Capture and indexing model",
     src: "/images/recall/system-query-lifecycle.png",

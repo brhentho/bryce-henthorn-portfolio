@@ -8,17 +8,26 @@ const experience = [
     year: "2025–present", title: "Windows Agent Platform", concurrent: true,
     description: "Agent visibility and orchestration across Shell, Copilot and M365 integration surfaces, with three engineering partner teams.",
   },
-  { year: "2025–present", title: "Copilot Actions", concurrent: true },
+  {
+    year: "2025–present", title: "Copilot Actions", concurrent: true,
+    description: "Designed when an agent acting on your PC stops to ask, and the trust levels people choose for it, from conservative to broad.",
+  },
   {
     year: "2023–2025", title: "Windows Recall",
-    description: "Semantic search for Copilot+ PCs and subsequent privacy information architecture. Recall was announced at Build 2024.",
+    description: "Semantic search for Copilot+ PCs and subsequent privacy information architecture. Microsoft announced Recall with the first Copilot+ PCs in May 2024 and released it in April 2025.",
   },
-  { year: "2022–2023", title: "File Explorer Modernization (Windows 11)" },
+  {
+    year: "2022–2023", title: "File Explorer Modernization (Windows 11)",
+    description: "Redesigned navigation and the command bar for one of the most used surfaces in Windows, inside Win32 and enterprise constraints.",
+  },
   {
     year: "2020–2021", title: "Teams for Education",
     description: "Virtual-classroom interaction design and research. Reframed a retention brief around participation and stable groups.",
   },
-  { year: "2018–2020", title: "Microsoft Education" },
+  {
+    year: "2017–2020", title: "Microsoft Education",
+    description: "Designed for teachers and students across Microsoft’s education products, the work that led into Teams for Education.",
+  },
 ]
 
 export function AboutPage() {
@@ -28,7 +37,7 @@ export function AboutPage() {
         <div>
           <p className="fn-label">Bryce Henthorn / About</p>
           <h1><RevealWords as="span" text="A systems thinker." /><br /><RevealWords as="span" text="A hands-on designer." delay={96} /></h1>
-          <p className="pf-about-role">Product Designer, Windows AI at Microsoft.</p>
+          <p className="pf-about-role">Senior Product Designer, Windows AI at Microsoft.</p>
           <Prose><p>I work where operating-system constraints, agent behavior and human expectations meet. I like unclear terrain—and turning it into something people can understand and use.</p></Prose>
         </div>
         <EvidenceReveal><PortfolioMedia id="about-portrait" number="01" className="pf-portrait" /></EvidenceReveal>
@@ -53,8 +62,8 @@ export function AboutPage() {
       </section>
 
       <section id="experience" className="pf-about-section">
-        <div><p className="fn-label">Microsoft / 2018–present</p><h2>Work across systems.</h2></div>
-        <p className="pf-caption">Project areas and dates. Overlapping entries represent concurrent work, not a sequence of promotions.</p>
+        <div><p className="fn-label">Microsoft / 2017–present</p><h2>Work across systems.</h2></div>
+        <p className="pf-caption">UX Designer from 2017, then UX Designer II, and Senior Product Designer since 2021. Overlapping entries ran at the same time.</p>
         <dl className="pf-experience">
           {experience.map(item => <div key={item.title}>
             <dt className="fn-label">{item.year}{item.concurrent && <span className="pf-concurrent">Concurrent work</span>}</dt>

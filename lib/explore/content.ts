@@ -55,7 +55,7 @@ export const DIRECTIONS: {
 
 export const PERSON = {
   name: "Bryce Henthorn",
-  role: "Product Designer, Windows AI",
+  role: "Senior Product Designer, Windows AI",
   email: "bhenthorn2757@gmail.com",
   location: "Seattle, WA",
   statement: "I turn complex systems into trustworthy experiences.",

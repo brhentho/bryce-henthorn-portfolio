@@ -101,84 +101,133 @@ test("Recall provenance uses the trimmed composition at its intrinsic dimensions
   assert.equal(media.height, png.readUInt32BE(20))
 })
 
-test("Recall introduces card hierarchy between the system and ranking without duplicating artwork", () => {
-  const recall = pages[1]
-  const sections = [...recall.matchAll(/<CaseSection id="([^"]+)"[\s\S]*?<\/CaseSection>/g)]
-  const systemIndex = sections.findIndex(section => section[1] === "system")
-  assert.ok(systemIndex >= 0)
-  assert.equal(sections[systemIndex + 1][1], "moments")
-  assert.equal(sections[systemIndex + 2][1], "cards")
-  const moments = sections[systemIndex + 1][0]
-  const ranking = sections[systemIndex + 2][0]
-  assert.match(moments, /<PortfolioMedia id="recall-card-anatomy"/)
-  assert.equal((recall.match(/id="recall-card-anatomy"/g) ?? []).length, 1)
-  assert.doesNotMatch(moments, /id="recall-separated-results"/)
-  assert.match(ranking, /id="recall-separated-results"/)
-  assert.match(ranking, /id="RECALL-M01"/)
-  assert.match(recall.split("export function RecallPage")[0], /id: "moments"/)
+const sectionsOf = source => [...source.matchAll(/<CaseSection id="([^"]+)"[\s\S]*?<\/CaseSection>/g)]
+const chapterIds = (source, name) => [...source.split(`export function ${name}`)[0].matchAll(/\{ id: "([^"]+)", label:/g)].map(match => match[1])
+const CUT_MEDIA = [
+  "agents-composer", "agents-constraints", "agents-announcement", "AGENTS-M01",
+  "recall-card-anatomy", "recall-separated-results", "RECALL-M01", "recall-retrieval", "recall-announcement",
+]
+
+test("Agents and Recall run overview, three decisions and outcome with one visual each", () => {
+  const expected = {
+    Agents: [
+      ["context", "Overview", "agents-ignite-demo"],
+      ["process", "Decision 1", "pf-agents-exploration-strip"],
+      ["taskbar", "Decision 2", "agents-taskbar"],
+      ["constraints", "Decision 3", "agents-people-and-agents"],
+      ["impact", "Outcome", "agents-insider-researcher"],
+    ],
+    Recall: [
+      ["context", "Overview", "recall-copilot-plus-pcs"],
+      ["transparency", "Decision 1", "<RecallProvenance"],
+      ["performance", "Decision 2", "recall-search"],
+      ["trust", "Decision 3", "recall-delete-snapshot"],
+      ["impact", "Outcome", null],
+    ],
+  }
+  for (const [name, plan] of Object.entries(expected)) {
+    const source = pages[name === "Agents" ? 0 : 1]
+    const sections = sectionsOf(source)
+    assert.deepEqual(sections.map(section => section[1]), plan.map(item => item[0]))
+    assert.deepEqual(chapterIds(source, `${name}Page`), plan.map(item => item[0]))
+    plan.forEach(([, eyebrow, visual], index) => {
+      const section = sections[index][0]
+      assert.match(section, new RegExp(`eyebrow="${eyebrow}"`))
+      if (visual) assert.ok(section.includes(visual), `${name} ${eyebrow} is missing ${visual}`)
+      else assert.doesNotMatch(section, /<PortfolioMedia|<Image/)
+    })
+  }
 })
 
-test("Agents taskbar explorations pair the direction list with one grouped figure, not verdict cards", () => {
+test("the twelve cut screens and their hedges stay off Agents and Recall", () => {
+  const content = pages[0] + pages[1]
+  for (const id of CUT_MEDIA) assert.doesNotMatch(content, new RegExp(`id="${id}"`))
+  assert.doesNotMatch(content, /<AgentsTaskField|<RecallIdentity|<RecallModel\b/)
+  assert.doesNotMatch(content, /Ongoing platform work|platform work is ongoing|Build 2024|not a blanket claim|not a quantified claim|version-specific documentation|depend on the product version/)
+  assert.doesNotMatch(read("components/portfolio/AgentsTaskField.tsx"), /accordian/)
+})
+
+test("Microsoft videos are registered as click-to-load embeds with local posters and credit", () => {
+  for (const [id, videoId] of [["agents-ignite-demo", "C37UQU6L6_o"], ["agents-people-and-agents", "wbpfbL3_C3g"], ["recall-copilot-plus-pcs", "5JmkWJNng2I"]]) {
+    const media = PORTFOLIO_MEDIA[id]
+    assert.equal(media.kind, "youtube")
+    assert.equal(media.videoId, videoId)
+    assert.match(media.caption, /Video: Microsoft\.$/)
+    assert.ok(media.poster.startsWith("/images/"))
+    assert.equal((pages[0] + pages[1]).split(`id="${id}"`).length - 1, 1)
+  }
+  const embed = read("components/portfolio/PortfolioYouTube.tsx")
+  assert.match(embed, /youtube-nocookie\.com\/embed/)
+  assert.match(embed, /playing\s*\?\s*<iframe/)
+  assert.match(embed, /aria-label=\{`Play video: \$\{media\.title\}`\}/)
+  const insider = PORTFOLIO_MEDIA["agents-insider-researcher"]
+  assert.match(insider.caption, /Image: Microsoft\.$/)
+  const png = readFileSync(new URL(`../public${insider.src}`, import.meta.url))
+  assert.equal(insider.width, png.readUInt32BE(16))
+  assert.equal(insider.height, png.readUInt32BE(20))
+})
+
+test("Agents shows the three taskbar explorations as one strip and the five states as text", () => {
   const agents = pages[0]
-  const process = agents.match(/<CaseSection id="process"[\s\S]*?<\/CaseSection>/)?.[0]
-  const taskbar = agents.match(/<CaseSection id="taskbar"[\s\S]*?<\/CaseSection>/)?.[0]
-  assert.ok(process)
-  assert.ok(taskbar)
-  assert.match(process, /<Split className="pf-agents-exploration-split">/)
-  const directions = process.match(/<ol>[\s\S]*?<\/ol>/)?.[0]
-  assert.ok(directions)
-  assert.equal((directions.match(/<li>/g) ?? []).length, 3)
-  assert.ok(process.indexOf("</ol>") < process.indexOf("<figure"))
-  assert.doesNotMatch(process, /<Decisions|chosen:|Selected direction/)
-  const sources = [...process.matchAll(/src="(\/assets\/Frame [^"]+)"/g)].map(match => match[1])
-  assert.deepEqual(sources, [
+  const sections = sectionsOf(agents)
+  const process = sections.find(section => section[1] === "process")[0]
+  const taskbar = sections.find(section => section[1] === "taskbar")[0]
+  assert.match(process, /<ol className="pf-agents-exploration-strip">/)
+  assert.doesNotMatch(process, /<Decisions|chosen:|Selected direction|<figcaption/)
+  const frames = [...agents.matchAll(/src: "(\/assets\/Frame [^"]+)", width: (\d+), height: (\d+)/g)]
+  assert.deepEqual(frames.map(frame => frame[1]), [
+    "/assets/Frame 2147262308.png",
     "/assets/Frame 2147262306.png",
     "/assets/Frame 2147262307.png",
-    "/assets/Frame 2147262308.png",
   ])
-  for (const src of sources) {
-    assert.equal(agents.split(`src="${src}"`).length - 1, 1)
+  for (const [, src, width, height] of frames) {
     const png = readFileSync(new URL(`../public${src}`, import.meta.url))
-    assert.ok(png.length > 24)
-    const dimensions = process.match(new RegExp(`src="${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" width=\\{(\\d+)\\} height=\\{(\\d+)\\}`))
-    assert.ok(dimensions)
-    assert.equal(Number(dimensions[1]), png.readUInt32BE(16))
-    assert.equal(Number(dimensions[2]), png.readUInt32BE(20))
+    assert.equal(Number(width), png.readUInt32BE(16))
+    assert.equal(Number(height), png.readUInt32BE(20))
   }
-  assert.doesNotMatch(process, /<figcaption/)
-  assert.doesNotMatch(agents, /AgentKeyframes|three views of the chosen direction/)
-  assert.doesNotMatch(taskbar, /\/assets\/Frame /)
-  assert.match(taskbar, /id="agents-taskbar"/)
   assert.match(taskbar, /className="pf-state-lexicon"/)
+  assert.doesNotMatch(taskbar, /state-\$\{|<Image/)
+  const labels = [...agents.matchAll(/\{ label: "([^"]+)", meaning:/g)].map(match => match[1])
+  assert.deepEqual(labels, ["Running", "Needs attention", "Completed", "Paused", "Failed"])
 })
 
-test("Agents constraints image separates the contract rationale from shell testing", () => {
+test("Agents outcome states what shipped and links Microsoft's sources", () => {
   const agents = pages[0]
-  const constraints = agents.match(/<CaseSection id="constraints"[\s\S]*?<\/CaseSection>/)?.[0]
-  assert.ok(constraints)
-  assert.match(constraints, /<h2[^>]*>[^<]+<\/h2>\s*<Prose>\s*<p>[^<]+<\/p>\s*<p>[^<]+<\/p>\s*<\/Prose>\s*<PortfolioMedia id="agents-constraints" number="05.1" \/>\s*<div id="iteration"/)
-  assert.equal(agents.split('id="agents-constraints"').length - 1, 1)
-  assert.match(constraints, /<PortfolioMedia id="AGENTS-M01" \/>/)
+  const impact = sectionsOf(agents).find(section => section[1] === "impact")[0]
+  assert.match(agents, /status="Shipped in Windows 11"/)
+  assert.match(agents, /\{ label: "Role", value: "Design lead, Agents in Windows" \}/)
+  assert.match(agents, /\{ label: "Shipped", value: "Windows 11 taskbar, Windows\.UI\.Shell\.Tasks API" \}/)
+  assert.match(impact, /title="What shipped\."/)
+  assert.match(impact, /Windows\.UI\.Shell\.Tasks/)
+  for (const href of ["learn.microsoft.com/en-us/uwp/api/windows.ui.shell.tasks", "blogs.windows.com/windows-insider/2025/12/19/", "release-notes#july-01-2026"]) {
+    assert.ok(agents.includes(href), `Missing source link ${href}`)
+  }
 })
 
-test("Recall gives search latency and the RAG tradeoff distinct chapters and recordings", () => {
+test("Recall keeps the device trial, the paired recovery dialogs and the security link", () => {
   const recall = pages[1]
-  const sections = [...recall.matchAll(/<CaseSection id="([^"]+)"[\s\S]*?<\/CaseSection>/g)]
-  assert.deepEqual(sections.map(section => section[1]), [
-    "context", "system", "moments", "cards", "transparency", "performance", "constraints", "trust", "impact",
-  ])
-  const chapters = [...recall.split("export function RecallPage")[0].matchAll(/id: "([^"]+)"/g)].map(match => match[1])
-  assert.deepEqual(chapters, sections.map(section => section[1]))
-  for (const [sectionId, mediaId] of [["performance", "recall-search"], ["constraints", "recall-retrieval"]]) {
-    const section = sections.find(item => item[1] === sectionId)[0]
-    assert.equal((recall.match(new RegExp(`id="${mediaId}"`, "g")) ?? []).length, 1)
-    assert.ok(section.indexOf("</Prose>") < section.indexOf(`<PortfolioMedia id="${mediaId}"`))
-    assert.match(section, new RegExp(`<PortfolioMedia id="${mediaId}"`))
-    assert.doesNotMatch(section, /<Decisions|<Pair|<Split/)
-  }
-  const transparency = sections.find(section => section[1] === "transparency")[0]
-  assert.match(transparency, /<RecallProvenance/)
-  assert.doesNotMatch(transparency, /id="recall-search"/)
+  const sections = sectionsOf(recall)
+  const performance = sections.find(section => section[1] === "performance")[0]
+  const trust = sections.find(section => section[1] === "trust")[0]
+  assert.ok(performance.indexOf("</Prose>") < performance.indexOf('<PortfolioMedia id="recall-search"'))
+  assert.equal((recall.match(/id="recall-search"/g) ?? []).length, 1)
+  assert.match(trust, /Two decisions, kept separate on purpose\./)
+  assert.match(recall, /2024\/09\/27\/update-on-recall-security-and-privacy-architecture/)
+  assert.match(recall, /status="Search relevance & snapshot controls"/)
+  assert.match(recall, /Design lead, Recall search: match types, result cards, delete and capture controls/)
+})
+
+test("title, level history and dates agree across the home page, About and metadata", () => {
+  const about = pages[3]
+  assert.equal(read("app/layout.tsx").split("Bryce Henthorn | Senior Product Designer, Windows AI").length - 1, 2)
+  assert.match(read("components/explore/final/FinalHome.tsx"), /\/ Microsoft \/ Senior Product Designer</)
+  assert.match(about, /Senior Product Designer, Windows AI at Microsoft\./)
+  assert.match(about, /Microsoft \/ 2017–present/)
+  assert.match(about, /UX Designer from 2017, then UX Designer II, and Senior Product Designer since 2021\./)
+  assert.match(about, /year: "2017–2020", title: "Microsoft Education"/)
+  assert.doesNotMatch(about, /2018|not a sequence of promotions|Build 2024/)
+  const entries = [...about.matchAll(/title: "([^"]+)"(?:, concurrent: true)?,\s*description:/g)].map(match => match[1])
+  assert.equal(entries.length, 6, "Every About entry needs a line under its heading")
 })
 
 test("publication holds do not leak back into main page content", () => {
