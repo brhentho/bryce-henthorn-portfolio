@@ -7,16 +7,16 @@ const SECURITY_POST = "https://blogs.windows.com/windowsexperience/2024/09/27/up
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "transparency", label: "Why a result matched" },
-  { id: "performance", label: "What we cut" },
-  { id: "trust", label: "What deleting means" },
+  { id: "transparency", label: "Decision 1: Why a result matched" },
+  { id: "performance", label: "Decision 2: What we cut" },
+  { id: "trust", label: "Decision 3: What deleting means" },
   { id: "impact", label: "Outcome: What shipped" },
 ] as const
 
 export function RecallPage() {
   return <CaseLayout
     page="recall"
-    title="I remember the red barn."
+    title="You remember the red barn, not the file name."
     deck="Was it in a slide deck? A website? With Recall, you can search for what you remember seeing on your PC. Then you have to make sense of what comes back."
     call="We separated text matches from visual matches so you could tell at a glance what Recall found."
     status="Search relevance & snapshot controls"
@@ -41,7 +41,7 @@ export function RecallPage() {
       <PortfolioMedia id="recall-copilot-plus-pcs" />
     </CaseSection>
 
-    <CaseSection id="transparency" eyebrow="Decision 1" title="Why did this show up?">
+    <CaseSection id="transparency" eyebrow="Decision 1" title="Every result says why it matched.">
       <Prose>
         <p>When we mixed the results together, an image that looked a little like a barn carried the same weight as an exact text match. We split the results by match type and labeled each card. We kept the app, time and surrounding content in view. Even if you can’t remember the file, you might recognize the meeting it was open in.</p>
       </Prose>
@@ -55,9 +55,9 @@ export function RecallPage() {
       <PortfolioMedia id="recall-search" device="surface-book" />
     </CaseSection>
 
-    <CaseSection id="trust" eyebrow="Decision 3" title="What happens when I delete this?" tone="ink">
+    <CaseSection id="trust" eyebrow="Decision 3" title="Deleting a snapshot is separate from capture settings." tone="ink">
       <Prose>
-        <p>If I delete a snapshot of a document, will Recall capture it again tomorrow? That depends on my settings. We separated those decisions. Delete confirms that the snapshot is gone. Capture settings let you change what gets saved in the future. Snapshots are processed on the device, and <a href={SECURITY_POST} target="_blank" rel="noreferrer">Microsoft’s security write-up</a> covers how.</p>
+        <p>If you delete a snapshot of a document, will Recall capture it again tomorrow? That depends on your settings. We separated those decisions. Delete confirms that the snapshot is gone. Capture settings let you change what gets saved in the future. Snapshots are processed on the device, and <a href={SECURITY_POST} target="_blank" rel="noreferrer">Microsoft’s security write-up</a> covers how.</p>
       </Prose>
       <Pair>
         <PortfolioMedia id="recall-delete-snapshot" sizes="(max-width: 850px) 92vw, 45vw" />

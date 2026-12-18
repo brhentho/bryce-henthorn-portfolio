@@ -5,10 +5,10 @@ import { TeamsClassroomCover } from "./TeamsClassroomIllustrations"
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "research", label: "What students missed" },
-  { id: "solution", label: "What stays between classes" },
-  { id: "teacher-control", label: "How teachers move between groups" },
-  { id: "impact", label: "What carried forward" },
+  { id: "research", label: "Decision 1: What students missed" },
+  { id: "solution", label: "Decision 2: What stays between classes" },
+  { id: "teacher-control", label: "Decision 3: How teachers move between groups" },
+  { id: "impact", label: "Outcome: What carried forward" },
 ] as const
 
 export function TeamsPage() {
@@ -33,7 +33,7 @@ export function TeamsPage() {
   >
     <CaseSection id="context" eyebrow="Overview" title="We started with a retention goal.">
       <Prose>
-        <p>During the pandemic, more than 150 million students and educators were using Teams. We were asked how we’d keep them using it. I led interaction design for the virtual classroom and ran sessions with teachers and students to find out what was missing from a school day on Teams.</p>
+        <p>During the pandemic, more than 150 million students and educators were using Teams. We were asked how we’d keep them using it. I led interaction design for the virtual classroom and ran research sessions with teachers and students to find out what was missing from a school day on Teams.</p>
       </Prose>
       <TeamsClassroomCover />
     </CaseSection>
@@ -61,7 +61,7 @@ export function TeamsPage() {
           </div>
         </div>
       </figure>
-      <Prose><p>That changed our brief. Could we make it easier for students to talk in small groups without giving teachers another thing to set up every day?</p></Prose>
+      <Prose><p>Most teachers wanted group work to stay in the platform they already used. So the groups had to fit the class’s existing workflow, without giving teachers another thing to set up every day.</p></Prose>
     </CaseSection>
 
     <CaseSection id="solution" eyebrow="Decision 2" title="Keep the table between classes.">
@@ -83,7 +83,7 @@ export function TeamsPage() {
       </Split>
     </CaseSection>
 
-    <CaseSection id="teacher-control" eyebrow="Decision 3" title="How do you check on one group and still see the others?">
+    <CaseSection id="teacher-control" eyebrow="Decision 3" title="The teacher sees every group from one panel.">
       <Prose>
         <p>In the meeting UI, presenting could hide the students. Chat and the participant list competed for the same space. Moving between groups would make it even easier to lose track of the class.</p>
         <p>We put every group’s status in one panel. A teacher could start group work, join a table and end the session from there.</p>
@@ -91,7 +91,7 @@ export function TeamsPage() {
       <PortfolioMedia id="teams-classroom" />
     </CaseSection>
 
-    <CaseSection id="impact" eyebrow="Outcome" title="The tables stayed a prototype.">
+    <CaseSection id="impact" eyebrow="Outcome" title="What carried forward.">
       <Split className="pf-teams-impact">
         <Prose>
           <p>In concept testing, students seemed more comfortable speaking up in familiar groups. Teachers could move between tables and see who needed help while keeping the rest of the class in view.</p>

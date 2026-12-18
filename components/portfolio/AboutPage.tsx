@@ -6,27 +6,27 @@ import { RevealWords } from "../explore/RevealWords"
 const experience = [
   {
     year: "2025–present", title: "Windows Agent Platform", concurrent: true,
-    description: "I lead design for how agents show up on the Windows taskbar, working with three engineering teams across Windows, Copilot and Microsoft 365.",
+    description: "Agent visibility and orchestration across Shell, Copilot and M365 integration surfaces, with three engineering partner teams.",
   },
   {
     year: "2025–present", title: "Copilot Actions", concurrent: true,
-    description: "I designed how people set limits on what an agent can do on their PC and when it has to stop and ask.",
+    description: "Designed when an agent acting on your PC stops to ask, and the trust levels people choose for it, from conservative to broad.",
   },
   {
     year: "2023–2025", title: "Windows Recall",
-    description: "I led search design for Recall on Copilot+ PCs and worked on how people find and manage their privacy settings.",
+    description: "Semantic search for Copilot+ PCs and subsequent privacy information architecture. Microsoft announced Recall with the first Copilot+ PCs in May 2024 and released it in April 2025.",
   },
   {
     year: "2022–2023", title: "File Explorer Modernization (Windows 11)",
-    description: "I redesigned navigation and the command bar within the constraints of Win32 and the needs of enterprise customers.",
+    description: "Redesigned navigation and the command bar for one of the most used surfaces in Windows, inside Win32 and enterprise constraints.",
   },
   {
     year: "2020–2021", title: "Teams for Education",
-    description: "I led interaction design and ran research sessions with teachers and students. We tested a classroom built around small groups.",
+    description: "Virtual-classroom interaction design and research. Reframed a retention brief around participation and stable groups.",
   },
   {
     year: "2017–2020", title: "Microsoft Education",
-    description: "I worked on tools for teachers and students before joining Teams for Education.",
+    description: "Designed for teachers and students across Microsoft’s education products, the work that led into Teams for Education.",
   },
 ]
 
@@ -36,34 +36,34 @@ export function AboutPage() {
       <header className="pf-about-hero" data-env="ink" data-env-start="1" data-env-end=".4">
         <div>
           <p className="fn-label">Bryce Henthorn / About</p>
-          <h1><RevealWords as="span" text="Hi, I’m Bryce." /><br /><RevealWords as="span" text="I work on Windows." delay={96} /></h1>
+          <h1><RevealWords as="span" text="A systems thinker." /><br /><RevealWords as="span" text="A hands-on designer." delay={96} /></h1>
           <p className="pf-about-role">Senior Product Designer, Windows AI at Microsoft.</p>
-          <Prose><p>I’m based near Seattle. Lately I’ve been working on what happens after you ask an AI agent to do something and get on with your day.</p></Prose>
+          <Prose><p>I work where operating-system constraints, agent behavior and human expectations meet. I like unclear terrain, and turning it into something people can understand and use.</p></Prose>
         </div>
         <EvidenceReveal><PortfolioMedia id="about-portrait" number="01" className="pf-portrait" /></EvidenceReveal>
       </header>
 
       <section id="bio" className="pf-about-section">
-        <h2>How I make a design call</h2>
+        <h2>How I work through ambiguity.</h2>
         <div className="pf-working-examples">
           <article>
-            <span className="fn-label">Windows</span>
-            <h3>Run three agents at once.</h3>
-            <p>I can make almost any taskbar idea look good with one app open and one agent running. I’d rather get it into the shell with an engineer and see what happens when several agents need you at once. That’s where we found out which decisions each app could make for itself and which ones Windows had to make for everyone.</p>
-            <ShinyLink href="/agents-in-windows#constraints">See what Windows owns</ShinyLink>
+            <span className="fn-label">Test the behavior in context</span>
+            <h3>Put the prototype in the shell.</h3>
+            <p>On Agents in Windows, I prototyped with engineering and product partners in the actual shell, checking multiple agents and state changes. The hard part was keeping one predictable surface while different teams supplied different progress signals.</p>
+            <ShinyLink href="/agents-in-windows#constraints">Platform tradeoffs</ShinyLink>
           </article>
           <article>
-            <span className="fn-label">Teams for Education</span>
-            <h3>Ask what’s missing from a school day.</h3>
-            <p>We went into the classroom work with a business question about retention. I came out of conversations with students thinking about how hard it was to ask the kid next to you a question. That gave us something specific to design and test.</p>
-            <ShinyLink href="/teams-for-education#research">Read what students told us</ShinyLink>
+            <span className="fn-label">Question the starting brief</span>
+            <h3>Find the classroom inside the retention problem.</h3>
+            <p>On Teams for Education, I led research sessions with educators and students. That work moved the brief from retaining pandemic growth toward the structure people were missing: stable groups, peer conversation and teacher awareness.</p>
+            <ShinyLink href="/teams-for-education#research">Research in practice</ShinyLink>
           </article>
         </div>
       </section>
 
       <section id="experience" className="pf-about-section">
-        <div><p className="fn-label">Microsoft / 2017–present</p><h2>My time at Microsoft</h2></div>
-        <p className="pf-caption">I joined as a UX Designer in 2017, moved to UX Designer II and became a Senior Product Designer in 2021. Some of these projects overlapped.</p>
+        <div><p className="fn-label">Microsoft / 2017–present</p><h2>Work across systems.</h2></div>
+        <p className="pf-caption">UX Designer from 2017, then UX Designer II, and Senior Product Designer since 2021. Overlapping entries ran at the same time.</p>
         <dl className="pf-experience">
           {experience.map(item => <div key={item.title}>
             <dt className="fn-label">{item.year}{item.concurrent && <span className="pf-concurrent">Concurrent work</span>}</dt>
@@ -77,10 +77,10 @@ export function AboutPage() {
       </section>
 
       <section id="philosophy" className="pf-about-section">
-        <h2>The part I keep coming back to</h2>
+        <h2>Design the behavior, not just the feature.</h2>
         <div className="pf-about-philosophy">
-          <p>If I hand something off to an agent and spend the next ten minutes checking on it, how much work did I actually get off my plate?</p>
-          <p>That’s why I spend so much time on things like a tiny indicator on the taskbar. I want to be able to glance down, see that everything’s fine and go right back to what I was doing. And when something does need me, I want to know exactly what I can do about it.</p>
+          <p>I care about progressive disclosure, removing noise and making systems understandable over time. An agent interrupting at the wrong moment or automation behaving unpredictably is a structural problem, not simply a styling problem.</p>
+          <p>Technical ambition and craft belong together. Alignment, hierarchy, edge cases and empty states are where the larger idea becomes usable. I’m most energized where new software capabilities meet real workflows, and where the details decide whether the system holds together.</p>
         </div>
       </section>
     </main>

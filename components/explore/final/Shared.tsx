@@ -43,12 +43,8 @@ export function Chapter({ children, tone, band = [1, .4], id, className = "", as
 export function Approach({ title = PERSON.thesis, publicMode = false }: { title?: string; publicMode?: boolean } = {}) {
   return <Chapter tone="graphite" band={[.95, .35]} id="approach" className="fn-approach">
     <div className="fn-approach-heading" data-pf-reveal={publicMode ? "reading" : undefined}><p className="fn-label">The approach</p><h2>{title}</h2></div>
-    <p className="fn-intro" data-pf-reveal={publicMode ? "reading" : undefined}>{publicMode ? "I like to get a design into the product as early as I can. For the taskbar, that meant running several agents side by side and asking three questions." : PERSON.thesisBody}</p>
-    <ol>{(publicMode ? [
-      { label: "Glance", statement: "Can I tell what’s still running without opening each app?" },
-      { label: "Attention", statement: "If one agent needs an answer, can I pick it out?" },
-      { label: "Return", statement: "When the work is done, can I get straight to the result?" },
-    ] : PERSON.principles).map((p, index) => <li key={p.label} data-pf-reveal={publicMode ? "reading" : undefined}><span className="fn-label">0{index + 1}</span><h3>{p.label}</h3><p>{p.statement}</p></li>)}</ol>
+    <p className="fn-intro" data-pf-reveal={publicMode ? "reading" : undefined}>{PERSON.thesisBody}</p>
+    <ol>{PERSON.principles.map((p, index) => <li key={p.label} data-pf-reveal={publicMode ? "reading" : undefined}><span className="fn-label">0{index + 1}</span><h3>{p.label}</h3><p>{p.statement}</p></li>)}</ol>
   </Chapter>
 }
 export function CaseLink({ concept, hero, index, publicMode = false }: { concept: Finalist; hero: HeroKind; index: number; publicMode?: boolean }) {

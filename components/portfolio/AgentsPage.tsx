@@ -5,9 +5,9 @@ import { PortfolioMedia } from "./PortfolioMedia"
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "process", label: "Where to find a task" },
-  { id: "taskbar", label: "When a task needs you" },
-  { id: "constraints", label: "What Windows owns" },
+  { id: "process", label: "Decision 1: On the taskbar, like an app" },
+  { id: "taskbar", label: "Decision 2: A state for questions" },
+  { id: "constraints", label: "Decision 3: What Windows owns" },
   { id: "impact", label: "Outcome: What shipped" },
 ] as const
 
@@ -64,12 +64,12 @@ export function AgentsPage() {
     <CaseSection id="context" eyebrow="Overview" title="Finding the right chat" tone="cool">
       <Prose>
         <p>In Ask Copilot, you could use @ to hand work to an agent. Getting back to it was harder. You had to remember where you started, find the right chat, or hope you caught a notification.</p>
-        <p>I led design for that handoff and for what came next in Windows. Working with three engineering teams, we had to decide how much of the experience belonged to the app and how much belonged to Windows.</p>
+        <p>I led design for that handoff and for what came next in Windows. Working with three engineering teams, we had to decide how much of the experience belonged to the app and how much belonged to Windows. What we built shipped on the Windows 11 taskbar and became a public Windows API.</p>
       </Prose>
       <PortfolioMedia id="agents-ignite-demo" />
     </CaseSection>
 
-    <CaseSection id="process" eyebrow="Decision 1" title="Where would you look for work you left running?">
+    <CaseSection id="process" eyebrow="Decision 1" title="Agent work lives on the taskbar, like an app.">
       <Prose>
         <p>We tried putting agents over by the widgets, next to the app that started the task, and in a section of their own. A dedicated section raised a question for us. Should you have to know whether an app or an agent is doing the work to know where to find it?</p>
         <p>We chose to treat agents like apps on the taskbar. You could get back to the work the same way you’d get back to an open window. That left us very little room to explain what was happening.</p>
@@ -86,7 +86,7 @@ export function AgentsPage() {
       </figure>
     </CaseSection>
 
-    <CaseSection id="taskbar" eyebrow="Decision 2" title="Paused or waiting on you?" tone="graphite">
+    <CaseSection id="taskbar" eyebrow="Decision 2" title="A question from an agent gets its own state." tone="graphite">
       <Split>
         <Prose>
           <p>An agent can stop making progress for a few reasons. Only some of them mean you need to respond. We gave “Needs attention” its own state so a question from an agent wouldn’t look like a task you’d put on hold.</p>
@@ -103,7 +103,7 @@ export function AgentsPage() {
 
     <CaseSection id="constraints" eyebrow="Decision 3" title="Apps report the status. Windows draws it." tone="paper" className="pf-constraints-section">
       <Prose>
-        <p>Some teams wanted to design their own taskbar UI. With one agent running, that seemed reasonable. With several running side by side, you’d have to learn how each one asks for help.</p>
+        <p>Some teams wanted to design their own taskbar UI. With one agent running, that seemed reasonable. With several running side by side, you’d have to learn how each one asks for help. So we said no.</p>
         <p>We prototyped those state changes in the Windows shell with engineering and product partners. We kept the app’s part small. It supplies a title, a state and a short result. Windows decides how to show them.</p>
       </Prose>
       <PortfolioMedia id="agents-people-and-agents" />
@@ -113,7 +113,7 @@ export function AgentsPage() {
       <Split>
         <Prose>
           <p>Researcher was the first agent on the taskbar. The most consequential decision we made was leaving anything specific to Researcher out of the API.</p>
-          <p>Microsoft published the five states in the Windows SDK as Windows.UI.Shell.Tasks. The next team could put a long-running task on the taskbar without designing a new way to get someone’s attention.</p>
+          <p>Microsoft published the five states in the Windows SDK as Windows.UI.Shell.Tasks. The next team could put a long-running task on the taskbar without designing a new way to get someone’s attention. Windows sorts by state, so whatever needs you comes first.</p>
           <p>Microsoft announced the feature at Ignite in November 2025. Researcher reached Windows Insiders that December, followed by Release Preview in April 2026. Microsoft 365 Copilot enabled it for long-running agents in July 2026.</p>
         </Prose>
         <PortfolioMedia id="agents-insider-researcher" caption sizes="(max-width: 850px) 92vw, 50vw" />
