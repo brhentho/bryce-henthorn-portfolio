@@ -87,8 +87,17 @@ test("Teams films follow inspected content rather than historic captions", () =>
   assert.match(PORTFOLIO_MEDIA["teams-student"].src, /Teams_fig05-/)
   assert.match(PORTFOLIO_MEDIA["teams-student"].caption, /shared notes/)
   const teams = pages[2]
-  assert.doesNotMatch(teams, /id="teams-prepare"|<HeroSchematic|<Decisions|pf-teams-findings|pf-teams-scale/)
+  assert.doesNotMatch(teams, /<HeroSchematic|<Decisions|pf-teams-findings|pf-teams-scale/)
+  const solution = sectionsOf(teams).find(section => section[1] === "solution")[0]
+  assert.ok(solution.indexOf('id="teams-prepare"') > 0 && solution.indexOf('id="teams-prepare"') < solution.indexOf('id="teams-student"'))
+  assert.match(solution, /Before class, teachers prepare groups, assign students to seats, and attach materials or instructions\./)
+  assert.match(solution, /continuing home for the group across sessions/)
   assert.ok(teams.indexOf('id="teams-student"') < teams.indexOf('id="teams-classroom"'))
+  for (const id of ["teams-prepare", "teams-student", "teams-classroom"]) assert.equal(teams.split(`id="${id}"`).length - 1, 1)
+  const research = sectionsOf(teams).find(section => section[1] === "research")[0]
+  assert.ok(research.indexOf("~70%") < research.indexOf("keep collaboration inside the class’s existing workflow"))
+  assert.match(research, /a place people could return to, not a new set of meeting controls/)
+  assert.match(teams, /ran research sessions with educators and students/)
 })
 
 test("Recall provenance uses the trimmed composition at its intrinsic dimensions", () => {
@@ -394,6 +403,7 @@ test("Recall layer explanations are a reading list, not selectable controls", ()
 test("Teams impact separates Class Home Page reception from the unshipped concept", () => {
   const impact = pages[2].slice(pages[2].indexOf('<CaseSection id="impact"'))
   assert.match(impact, /full virtual-tables experience did not ship as designed/)
+  assert.match(impact, /Teachers could move between groups and notice students who needed support, without losing their view of the class\./)
   assert.match(impact, /research informed Class Home Page/)
   assert.match(impact, /not the virtual-tables concept/)
   assert.doesNotMatch(impact, /Read reaction summaries|Fig\. 07 \/ Public reactions|pf-teams-reaction-text/)

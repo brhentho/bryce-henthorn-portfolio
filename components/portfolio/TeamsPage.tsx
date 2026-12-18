@@ -61,13 +61,23 @@ export function TeamsPage() {
           </div>
         </div>
       </figure>
+      <Prose><p>We needed to keep collaboration inside the class’s existing workflow while making the group itself recognizable. That pointed toward a place people could return to, not a new set of meeting controls.</p></Prose>
     </CaseSection>
 
     <CaseSection id="solution" eyebrow="Decision 2" title="Persistent tables, not a drawn classroom.">
+      <Prose>
+        <p>We considered three ways to give a class a sense of place. A literal classroom map, with avatars at drawn tables, felt gimmicky inside Teams. Renamed breakout channels were simple, but too abstract to feel like a group. We chose persistent virtual tables: stable seats and a group identity that carry notes, materials and instructions from one class to the next.</p>
+      </Prose>
+      <Split>
+        <Prose>
+          <p>Before class, teachers prepare groups, assign students to seats, and attach materials or instructions. The table is a continuing home for the group across sessions, not a setup step for one meeting.</p>
+        </Prose>
+        <PortfolioMedia id="teams-prepare" />
+      </Split>
       <Split className="pf-student-split">
         <PortfolioMedia id="teams-student" />
         <Prose>
-          <p>We considered three ways to give a class a sense of place. A literal classroom map, with avatars at drawn tables, felt gimmicky inside Teams. Renamed breakout channels were simple, but too abstract to feel like a group. We chose persistent virtual tables: stable seats and a group identity that carry notes, materials and instructions from one class to the next, so a group picks up where it left off.</p>
+          <p>At the table, a group reopens the notes and documents from its last class and picks up where it left off.</p>
         </Prose>
       </Split>
     </CaseSection>
@@ -82,7 +92,7 @@ export function TeamsPage() {
     <CaseSection id="impact" eyebrow="Outcome" title="What carried forward.">
       <Split className="pf-teams-impact">
         <Prose>
-          <p>Concept testing suggested that stable groups and a smaller audience helped students speak up. The full virtual-tables experience did not ship as designed. But the research informed Class Home Page: a persistent starting point for class resources, assignments and schedules.</p>
+          <p>Concept testing suggested that stable groups and a smaller audience helped students speak up. Teachers could move between groups and notice students who needed support, without losing their view of the class. The full virtual-tables experience did not ship as designed. But the research informed Class Home Page: a persistent starting point for class resources, assignments and schedules.</p>
           <p>The lasting shift was from adding meeting features to creating the conditions for learning: shared context, social connection and a place to return to.</p>
         </Prose>
         <PortfolioMedia id="teams-class-home" sizes="(max-width: 850px) 92vw, 45vw" />
