@@ -87,8 +87,8 @@ test("Teams films follow inspected content rather than historic captions", () =>
   assert.match(PORTFOLIO_MEDIA["teams-student"].src, /Teams_fig05-/)
   assert.match(PORTFOLIO_MEDIA["teams-student"].caption, /shared notes/)
   const teams = pages[2]
-  assert.ok(teams.indexOf('id="teams-prepare"') < teams.indexOf('id="teams-classroom"'))
-  assert.ok(teams.indexOf('id="teams-classroom"') < teams.indexOf('id="teams-student"'))
+  assert.doesNotMatch(teams, /id="teams-prepare"|<HeroSchematic|<Decisions|pf-teams-findings|pf-teams-scale/)
+  assert.ok(teams.indexOf('id="teams-student"') < teams.indexOf('id="teams-classroom"'))
 })
 
 test("Recall provenance uses the trimmed composition at its intrinsic dimensions", () => {
@@ -108,7 +108,7 @@ const CUT_MEDIA = [
   "recall-card-anatomy", "recall-separated-results", "RECALL-M01", "recall-retrieval", "recall-announcement",
 ]
 
-test("Agents and Recall run overview, three decisions and outcome with one visual each", () => {
+test("Agents, Recall and Teams run overview, three decisions and outcome with one visual each", () => {
   const expected = {
     Agents: [
       ["context", "Overview", "agents-ignite-demo"],
@@ -116,6 +116,13 @@ test("Agents and Recall run overview, three decisions and outcome with one visua
       ["taskbar", "Decision 2", "agents-taskbar"],
       ["constraints", "Decision 3", "agents-people-and-agents"],
       ["impact", "Outcome", "agents-insider-researcher"],
+    ],
+    Teams: [
+      ["context", "Overview", "<TeamsClassroomCover"],
+      ["research", "Decision 1", "pf-teams-evidence"],
+      ["solution", "Decision 2", "teams-student"],
+      ["teacher-control", "Decision 3", "teams-classroom"],
+      ["impact", "Outcome", "teams-class-home"],
     ],
     Recall: [
       ["context", "Overview", "recall-copilot-plus-pcs"],
@@ -126,7 +133,7 @@ test("Agents and Recall run overview, three decisions and outcome with one visua
     ],
   }
   for (const [name, plan] of Object.entries(expected)) {
-    const source = pages[name === "Agents" ? 0 : 1]
+    const source = pages[["Agents", "Recall", "Teams"].indexOf(name)]
     const sections = sectionsOf(source)
     assert.deepEqual(sections.map(section => section[1]), plan.map(item => item[0]))
     assert.deepEqual(chapterIds(source, `${name}Page`), plan.map(item => item[0]))
@@ -338,8 +345,7 @@ test("public figures omit caption lines while retaining accessible media and tas
 test("Teams places pandemic scale before research without claiming a project outcome", () => {
   const teams = pages[2]
   const context = teams.slice(teams.indexOf('<CaseSection id="context"'), teams.indexOf('<CaseSection id="research"'))
-  assert.match(context, /150M\+/)
-  assert.match(context, /Students and educators on Teams during the pandemic/)
+  assert.match(context, /more than 150 million students and educators were on Teams/)
   assert.match(context, /<TeamsClassroomCover \/>/)
   assert.doesNotMatch(teams.slice(teams.indexOf('<CaseSection id="impact"')), /150M\+/)
 })

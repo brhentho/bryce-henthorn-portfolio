@@ -275,6 +275,7 @@
 .portfolio .pf-teams-reaction-smile-right { width: 4.9%; left: 82.1%; top: 53.1%; }
 .portfolio .pf-teams-reaction-hand-bottom { width: 5.2%; left: 72.3%; top: 85.1%; }
 .portfolio .pf-teams-evidence { margin: 0; border-block: 1px solid var(--rule); padding-block: 2rem; }
+.portfolio .pf-section > .pf-teams-evidence { margin-top: var(--space-block); }
 .portfolio .pf-teams-evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .portfolio .pf-teams-evidence-grid > div { display: grid; gap: 1rem; align-content: start; }
 .portfolio .pf-teams-evidence-grid h3 { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: var(--leading-heading-3); }
