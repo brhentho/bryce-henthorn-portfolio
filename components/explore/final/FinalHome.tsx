@@ -30,15 +30,15 @@ export function FinalHome({ concept, publicMode = false, projects = PROJECTS }: 
         <div className="fn-hero-scrim" aria-hidden="true" />
         <div className="fn-home-copy">
           <p className="fn-label">{PERSON.location} / Microsoft / Senior Product Designer</p>
-          <RevealWords as="h1" id="fn-home-title" className="fn-home-title" text={PERSON.statement} />
-          <p className="fn-intro">{PERSON.secondary}</p>
+          <RevealWords as="h1" id="fn-home-title" className="fn-home-title" text={publicMode ? "I design how AI agents work in Windows." : PERSON.statement} />
+          <p className="fn-intro">{publicMode ? "When you hand off a task, you should be able to get back to your own work. I led design for how you check on an agent and step in from the taskbar." : PERSON.secondary}</p>
           {!publicMode && <a className="fn-work-cue" href="#work">Selected work <span aria-hidden="true">↓</span></a>}
         </div>
       </section>
       <div id="work" className="fn-work" aria-label="Selected work">
         {projects.map((project, index) => <Project key={project.slug} concept={concept} hero={hero} index={index} project={project} publicMode={publicMode} />)}
       </div>
-      <Approach title={publicMode ? "How I make complexity usable" : undefined} publicMode={publicMode} />
+      <Approach title={publicMode ? "What I look for in a prototype" : undefined} publicMode={publicMode} />
     </main>
     {publicMode ? <PortfolioFooter /> : <FinalFooter />}
   </Environment>
