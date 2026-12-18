@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google"
+import { Inter, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import {
   PageTransitionOverlay,
@@ -14,9 +15,17 @@ const inter = Inter({
   variable: "--font-inter",
 })
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Inter Tight is self-hosted (latin subset, the variable file Google Fonts serves)
+// so the build does not depend on fetching it. Licence: app/fonts/inter-tight/OFL.txt.
+const interTight = localFont({
+  src: [
+    { path: "./fonts/inter-tight/InterTight-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-tight/InterTight-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter-tight/InterTight-latin.woff2", weight: "600", style: "normal" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
   variable: "--font-inter-tight",
 })
 
