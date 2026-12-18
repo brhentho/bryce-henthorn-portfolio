@@ -281,14 +281,33 @@ test("Copilot supplied hero retains its source dimensions and full-size access",
   assert.match(read("components/portfolio/CaseLayout.tsx"), /href=\{hero.src\} target="_blank"/)
 })
 
-test("Copilot body distinguishes supplied design stills, announcement evidence and pending walkthrough", () => {
+test("Copilot runs overview, three decisions and outcome without placeholders or draft scaffolding", () => {
   const draft = read("components/portfolio/CopilotActionsPage.tsx")
-  const intervention = draft.slice(draft.indexOf('<CaseSection id="intervention"'), draft.indexOf('<CaseSection id="perspective"'))
-  assert.match(intervention, /<Pair>\s*<PortfolioMedia id="cua-take-control"[^>]+\/>\s*<PortfolioMedia id="cua-hand-raise"[^>]+\/>\s*<\/Pair>/)
-  assert.match(intervention, /<ComposerExplorations/)
-  assert.match(intervention, /<PortfolioMedia id="CUA-M01"/)
-  assert.doesNotMatch(draft, /<MediaSlot|<SectionLabel|legacyBody|My work spanned/)
-  assert.equal((draft.match(/<CaseSection /g) ?? []).length, 7)
+  const sections = sectionsOf(draft)
+  const plan = [
+    ["challenge", "Overview", null],
+    ["access", "Decision 1", "cua-onboarding"],
+    ["workspace", "Decision 2", "cua-intervention"],
+    ["intervention", "Decision 3", "cua-take-control"],
+    ["sources", "Outcome", null],
+  ]
+  assert.deepEqual(sections.map(section => section[1]), plan.map(item => item[0]))
+  assert.deepEqual(chapterIds(draft, "CopilotActionsPage"), plan.map(item => item[0]))
+  plan.forEach(([, eyebrow, visual], index) => {
+    const section = sections[index][0]
+    assert.match(section, new RegExp(`eyebrow="${eyebrow}"`))
+    if (visual) assert.ok(section.includes(`id="${visual}"`))
+    else assert.doesNotMatch(section, /<PortfolioMedia|<Image/)
+  })
+  assert.match(sections[3][0], /<Pair>\s*<PortfolioMedia id="cua-take-control"[^>]+\/>\s*<PortfolioMedia id="cua-hand-raise"[^>]+\/>\s*<\/Pair>/)
+  assert.match(draft, /<PortfolioMedia id="cua-onboarding"[^>]+linkToOriginal/)
+  assert.match(draft, /<PortfolioMedia id="cua-intervention" caption/)
+  assert.doesNotMatch(draft, /CUA-M01|<MediaSlot|<SectionLabel|<CoverPlate|<DelegationSequence|<ComposerExplorations|Draft review notes|recordings? (?:is|are) planned|<figcaption\b|Fig\. \d/)
+  assert.match(draft, /stops to ask, and the trust levels people choose for it, from conservative to broad/)
+  for (const href of ["securing-ai-agents-on-windows", "making-every-windows-11-pc-an-ai-pc"]) assert.ok(draft.includes(href))
+})
+
+test("Copilot media keeps source dimensions, credit and the pending walkthrough brief", () => {
   for (const id of ["cua-intervention"]) {
     const media = PORTFOLIO_MEDIA[id]
     assert.equal(media.kind, "image")
@@ -303,39 +322,17 @@ test("Copilot body distinguishes supplied design stills, announcement evidence a
   assert.equal(onboarding.width, firstRun.readUInt32BE(16))
   assert.equal(onboarding.height, firstRun.readUInt32BE(20))
   assert.match(onboarding.alt, /Introducing Actions.*Experimental agentic features/)
-  assert.match(onboarding.caption, /Supplied first-run designs/)
-  assert.doesNotMatch(onboarding.caption, /October 2025\. Image: Microsoft/)
-  assert.match(draft, /<PortfolioMedia id="cua-onboarding"[^>]+linkToOriginal/)
-  assert.doesNotMatch(draft, /onboarding image is\s+reproduced from Microsoft/)
   for (const id of ["cua-take-control", "cua-hand-raise"]) {
     const media = PORTFOLIO_MEDIA[id]
     assert.equal(media.kind, "image")
-    assert.match(media.caption, /Supplied design still, recording planned/)
-    assert.doesNotMatch(media.caption, /October 2025/)
     const png = readFileSync(new URL(`../public${media.src}`, import.meta.url))
     assert.equal(media.width, png.readUInt32BE(16))
     assert.equal(media.height, png.readUInt32BE(20))
   }
   const request = PORTFOLIO_MEDIA["CUA-M01"]
   assert.equal(request.kind, "request")
-  assert.equal(request.requestId, "CUA-M01")
   assert.equal("src" in request, false)
   assert.match(read("docs/copilot-actions-review.md"), /### CUA-M01/)
-})
-
-test("Copilot omits standalone captions without losing exhibit guidance or source qualifications", () => {
-  const draft = read("components/portfolio/CopilotActionsPage.tsx")
-  const composer = read("app/copilot-actions/ComposerExplorations.tsx")
-  assert.doesNotMatch(draft + composer, /<figcaption\b|Fig\. \d/)
-  assert.match(draft, /editorial model, not a simulation/)
-  assert.match(draft, /conceptual relationship, not implementation/)
-  assert.match(draft, /unavailable Ginto typeface/)
-  assert.match(draft, /node-id=1339-53129/)
-  assert.match(draft, /node-id=1339-53384/)
-  assert.match(composer, /nothing operates your computer or sends a message/)
-  assert.match(composer, /<summary>Control placement/)
-  assert.match(composer, /<summary>Steering in context/)
-  assert.match(draft, /<caption[^>]*>Three explorations, not a selected or validated solution\./)
 })
 
 test("public figures omit caption lines while retaining accessible media and task descriptions", () => {

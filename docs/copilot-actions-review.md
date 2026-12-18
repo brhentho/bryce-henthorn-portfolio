@@ -6,6 +6,16 @@ This is an unpublished review draft. Keep it unmerged until publication is
 approved. No PR or production deployment is part of this migration, and the
 homepage remains unchanged.
 
+## December 2026 restructure
+
+The page now runs overview, three decisions with one visual each, and outcome,
+matching Agents in Windows, Recall and Teams for Education. The delegation
+sequence, workspace diagram, chapter cover, composer explorations, control table,
+`CUA-M01` slot and on-page draft notes are off the page; their components and the
+`CUA-M01` brief remain in the repo. The sections below describe the earlier
+seven-section draft. The route is still `noindex, nofollow`, unlinked from the
+homepage, and labelled a working draft.
+
 ## Synthesis migration review
 
 The page uses the main portfolio's shared Synthesis shell, hero, reading rail,
