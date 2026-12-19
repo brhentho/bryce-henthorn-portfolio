@@ -71,7 +71,7 @@ export function AgentsPage() {
 
     <CaseSection id="process" eyebrow="Decision 1" title="Agent work lives on the taskbar, like an app.">
       <Prose>
-        <p>We tried putting agents over by the widgets, next to the app that started the task, and in a section of their own. A dedicated section raised a question for us. Should you have to know whether an app or an agent is doing the work to know where to find it?</p>
+        <p>We tried putting agents over by the widgets, next to the app that started the task, and in a section of their own. A dedicated section raised a concern for us. You shouldn’t have to know whether an app or an agent is doing the work to know where to find it.</p>
         <p>We chose to treat agents like apps on the taskbar. You could get back to the work the same way you’d get back to an open window. That left us very little room to explain what was happening.</p>
       </Prose>
       <figure className="pf-media pf-agents-explorations">

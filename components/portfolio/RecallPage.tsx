@@ -57,7 +57,7 @@ export function RecallPage() {
 
     <CaseSection id="trust" eyebrow="Decision 3" title="Deleting a snapshot is separate from capture settings." tone="ink">
       <Prose>
-        <p>If you delete a snapshot of a document, will Recall capture it again tomorrow? That depends on your settings. We separated those decisions. Delete confirms that the snapshot is gone. Capture settings let you change what gets saved in the future. Snapshots are processed on the device, and <a href={SECURITY_POST} target="_blank" rel="noreferrer">Microsoft’s security write-up</a> covers how.</p>
+        <p>Deleting a snapshot of a document doesn’t decide whether Recall captures it again tomorrow. That depends on your settings. We separated those decisions. Delete confirms that the snapshot is gone. Capture settings let you change what gets saved in the future. Snapshots are processed on the device, and <a href={SECURITY_POST} target="_blank" rel="noreferrer">Microsoft’s security write-up</a> covers how.</p>
       </Prose>
       <Pair>
         <PortfolioMedia id="recall-delete-snapshot" sizes="(max-width: 850px) 92vw, 45vw" />
