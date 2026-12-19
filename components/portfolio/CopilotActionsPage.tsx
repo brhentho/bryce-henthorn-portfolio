@@ -8,7 +8,7 @@ const chapters = [
   { id: "access", label: "Decision 1: Make the first handoff explicit" },
   { id: "workspace", label: "Decision 2: Keep the work in view" },
   { id: "intervention", label: "Decision 3: Pause to steer, take control to do" },
-  { id: "sources", label: "Outcome: What was announced" },
+  { id: "sources", label: "Outcome: Announced as an opt-in experiment" },
 ] as const
 
 const SOURCES = [
@@ -81,7 +81,7 @@ export function CopilotActionsPage() {
         </Pair>
       </CaseSection>
 
-      <CaseSection id="sources" eyebrow="Outcome" title="What was announced.">
+      <CaseSection id="sources" eyebrow="Outcome" title="Announced in October 2025 as an opt-in experiment.">
         <Prose>
           <p>Microsoft announced Copilot Actions, with computer use on local apps and files, in October 2025 as an opt-in, experimental feature. This work sits alongside Agents in Windows: Copilot Actions goes deep on computer use inside one app, and the Windows work makes agent activity visible across the operating system.</p>
         </Prose>

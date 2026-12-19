@@ -7,17 +7,17 @@ const SECURITY_POST = "https://blogs.windows.com/windowsexperience/2024/09/27/up
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "transparency", label: "Decision 1: Why a result matched" },
-  { id: "performance", label: "Decision 2: What we cut" },
-  { id: "trust", label: "Decision 3: What deleting means" },
-  { id: "impact", label: "Outcome: What shipped" },
+  { id: "transparency", label: "Decision 1: Every result says why it matched" },
+  { id: "performance", label: "Decision 2: We cut the generated answer" },
+  { id: "trust", label: "Decision 3: Deleting is separate from capture settings" },
+  { id: "impact", label: "Outcome: Search carried into File Explorer and Windows Search" },
 ] as const
 
 export function RecallPage() {
   return <CaseLayout
     page="recall"
     title="You remember the red barn, not the file name."
-    deck="Was it in a slide deck? A website? With Recall, you can search for what you remember seeing on your PC. Then you have to make sense of what comes back."
+    deck="With Recall, you can search for what you remember seeing on your PC. Then you have to make sense of what comes back."
     call="We separated text matches from visual matches so you could tell at a glance what Recall found."
     status="Search relevance & snapshot controls"
     ledger={[
@@ -33,7 +33,7 @@ export function RecallPage() {
     }}
     chapters={chapters}
   >
-    <CaseSection id="context" eyebrow="Overview" title="What counts as a match?" tone="ink">
+    <CaseSection id="context" eyebrow="Overview" title="A match can be the words or the picture." tone="ink">
       <Prose>
         <p>Imagine typing “red barn” and getting back a photo of a barn and a slide with those two words on it. Both are good results. Which one you want depends on what you remember.</p>
         <p>I led search design for Recall. A lot of our work with the research and machine learning teams came down to how much you could tell about a result before opening it.</p>
@@ -66,7 +66,7 @@ export function RecallPage() {
       <p className="pf-caption">Deleting a snapshot leaves your capture settings alone.</p>
     </CaseSection>
 
-    <CaseSection id="impact" eyebrow="Outcome" title="Where the search work went next" className="pf-recall-impact">
+    <CaseSection id="impact" eyebrow="Outcome" title="The search work carried into File Explorer and Windows Search." className="pf-recall-impact">
       <Prose>
         <p>Microsoft announced Recall with Copilot+ PCs in May 2024 and released it in April 2025. The work we did on semantic search also carried over to File Explorer and Windows Search.</p>
       </Prose>

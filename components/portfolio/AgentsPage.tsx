@@ -7,8 +7,8 @@ const chapters = [
   { id: "context", label: "Overview" },
   { id: "process", label: "Decision 1: On the taskbar, like an app" },
   { id: "taskbar", label: "Decision 2: A state for questions" },
-  { id: "constraints", label: "Decision 3: What Windows owns" },
-  { id: "impact", label: "Outcome: What shipped" },
+  { id: "constraints", label: "Decision 3: Apps report the status, Windows draws it" },
+  { id: "impact", label: "Outcome: From Researcher to a Windows API" },
 ] as const
 
 const states = [
@@ -43,8 +43,8 @@ const sources = [
 export function AgentsPage() {
   return <CaseLayout
     page="agents"
-    title="Where did my agent go?"
-    deck="You ask an agent to research something and go back to work. Ten minutes later, how do you know if it’s still working or if it’s been waiting on you?"
+    title="Giving agents a home in Windows"
+    deck="We designed how AI agents run alongside you in Windows 11: what they’re doing, when they need you, and how you step in."
     call="We gave apps a shared way to report task status on the Windows taskbar."
     status="Shipped in Windows 11"
     ledger={[

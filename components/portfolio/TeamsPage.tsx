@@ -5,16 +5,16 @@ import { TeamsClassroomCover } from "./TeamsClassroomIllustrations"
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "research", label: "Decision 1: What students missed" },
-  { id: "solution", label: "Decision 2: What stays between classes" },
-  { id: "teacher-control", label: "Decision 3: How teachers move between groups" },
-  { id: "impact", label: "Outcome: What carried forward" },
+  { id: "research", label: "Decision 1: Students missed talking to each other" },
+  { id: "solution", label: "Decision 2: Keep the table between classes" },
+  { id: "teacher-control", label: "Decision 3: Every group in one panel" },
+  { id: "impact", label: "Outcome: The research informed Class Home Page" },
 ] as const
 
 export function TeamsPage() {
   return <CaseLayout
     page="teams"
-    title="Who do you sit with in an online class?"
+    title="A table to come back to in an online class."
     deck="Asking the person next to you a question is a small thing. On a video call, it can mean speaking up in front of the whole class."
     call="We tested a version of Teams where students came back to the same group each day."
     status="Tested concept"
@@ -91,7 +91,7 @@ export function TeamsPage() {
       <PortfolioMedia id="teams-classroom" />
     </CaseSection>
 
-    <CaseSection id="impact" eyebrow="Outcome" title="What carried forward.">
+    <CaseSection id="impact" eyebrow="Outcome" title="The research informed Class Home Page.">
       <Split className="pf-teams-impact">
         <Prose>
           <p>In concept testing, students seemed more comfortable speaking up in familiar groups. Teachers could move between tables and see who needed help while keeping the rest of the class in view.</p>
