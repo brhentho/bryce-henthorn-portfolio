@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import {
@@ -9,9 +8,17 @@ import {
 import "./globals.css"
 import "./recall/recall.css"
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+// All three families are self-hosted (latin subset, the variable files Google Fonts
+// serves) so the build never fetches fonts. Licences sit beside each file as OFL.txt.
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter/Inter-latin.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/inter/Inter-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter/Inter-latin.woff2", weight: "500", style: "normal" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
   variable: "--font-inter",
 })
 
@@ -29,9 +36,14 @@ const interTight = localFont({
   variable: "--font-inter-tight",
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono/JetBrainsMono-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono/JetBrainsMono-latin.woff2", weight: "500", style: "normal" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
   variable: "--font-jetbrains-mono",
 })
 
