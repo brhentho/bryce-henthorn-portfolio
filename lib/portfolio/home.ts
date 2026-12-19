@@ -5,20 +5,19 @@ export const PORTFOLIO_PROJECTS: readonly (Project & { artifactStatus: string })
     ...project,
     image: "/images/agents/hero-taskbar-attention.png", imageWidth: 2000, imageHeight: 1125,
     imageAlt: "Windows desktop with Copilot and Researcher taskbar previews, showing a needs-attention state",
-    title: "How we got different agents to ask for help the same way.",
-    proof: "Windows taskbar and public API", artifactStatus: "Shipped platform design",
+    proof: "Agent visibility & orchestration", artifactStatus: "Platform design / prototype",
   }
   if (project.slug === "recall") return {
     ...project,
     image: "/images/recall/hero-text-matches.png", imageWidth: 2000, imageHeight: 1165,
     imageAlt: "Recall text-match results for a presentation with a red barn on a Windows desktop",
-    title: "How Recall shows why each result matched.", artifactStatus: "Search interaction design",
+    title: "Finding remembered moments—and understanding why they appeared.", artifactStatus: "Search interaction design",
   }
   return {
     ...project,
     image: "/images/teams/hero-classroom-groups.png", imageWidth: 2000, imageHeight: 1075,
     imageAlt: "Teams classroom concept showing group rooms and the teacher's Groups management panel",
-    title: "What students missed about sitting next to each other.",
+    title: "Restoring small-group participation to the virtual classroom.",
     proof: "Tested concept · classroom research", artifactStatus: "Tested concept prototype",
   }
 })

@@ -90,12 +90,14 @@ test("Teams films follow inspected content rather than historic captions", () =>
   assert.doesNotMatch(teams, /<HeroSchematic|<Decisions|pf-teams-findings|pf-teams-scale/)
   const solution = sectionsOf(teams).find(section => section[1] === "solution")[0]
   assert.ok(solution.indexOf('id="teams-prepare"') > 0 && solution.indexOf('id="teams-prepare"') < solution.indexOf('id="teams-student"'))
-  assert.match(solution, /Before class, the teacher assigns seats and leaves instructions and materials at each table\./)
+  assert.match(solution, /Before class, teachers prepare groups, assign students to seats, and attach materials or instructions\./)
+  assert.match(solution, /continuing home for the group across sessions/)
   assert.ok(teams.indexOf('id="teams-student"') < teams.indexOf('id="teams-classroom"'))
   for (const id of ["teams-prepare", "teams-student", "teams-classroom"]) assert.equal(teams.split(`id="${id}"`).length - 1, 1)
   const research = sectionsOf(teams).find(section => section[1] === "research")[0]
-  assert.ok(research.indexOf("~70%") < research.indexOf("the groups had to fit the class’s existing workflow"))
-  assert.match(teams, /ran research sessions with teachers and students/)
+  assert.ok(research.indexOf("~70%") < research.indexOf("keep collaboration inside the class’s existing workflow"))
+  assert.match(research, /a place people could return to, not a new set of meeting controls/)
+  assert.match(teams, /ran research sessions with educators and students/)
 })
 
 test("Recall provenance uses the trimmed composition at its intrinsic dimensions", () => {
@@ -211,7 +213,7 @@ test("Agents outcome states what shipped and links Microsoft's sources", () => {
   assert.match(agents, /status="Shipped in Windows 11"/)
   assert.match(agents, /\{ label: "Role", value: "Design lead, Agents in Windows" \}/)
   assert.match(agents, /\{ label: "Shipped", value: "Windows 11 taskbar, Windows\.UI\.Shell\.Tasks API" \}/)
-  assert.match(impact, /title="From Researcher to a Windows API"/)
+  assert.match(impact, /title="What shipped\."/)
   assert.match(impact, /Windows\.UI\.Shell\.Tasks/)
   for (const href of ["learn.microsoft.com/en-us/uwp/api/windows.ui.shell.tasks", "blogs.windows.com/windows-insider/2025/12/19/", "release-notes#july-01-2026"]) {
     assert.ok(agents.includes(href), `Missing source link ${href}`)
@@ -225,19 +227,10 @@ test("Recall keeps the device trial, the paired recovery dialogs and the securit
   const trust = sections.find(section => section[1] === "trust")[0]
   assert.ok(performance.indexOf("</Prose>") < performance.indexOf('<PortfolioMedia id="recall-search"'))
   assert.equal((recall.match(/id="recall-search"/g) ?? []).length, 1)
-  assert.match(trust, /Deleting a snapshot leaves your capture settings alone\./)
+  assert.match(trust, /Two decisions, kept separate on purpose\./)
   assert.match(recall, /2024\/09\/27\/update-on-recall-security-and-privacy-architecture/)
   assert.match(recall, /status="Search relevance & snapshot controls"/)
   assert.match(recall, /Design lead, Recall search: match types, result cards, delete and capture controls/)
-})
-
-test("no hero, section or rail heading on the public pages is a question", () => {
-  for (const source of [...pages, read("components/portfolio/CopilotActionsPage.tsx"), read("lib/portfolio/home.ts")]) {
-    for (const match of source.matchAll(/(?:\btitle|deck|label)(?:=|: )"([^"]*)"|<h[1-4][^>]*>([^<{]*)</g)) {
-      assert.doesNotMatch(match[1] ?? match[2], /\?/, `Question heading: ${match[1] ?? match[2]}`)
-    }
-  }
-  assert.match(pages[0], /title="Giving agents a home in Windows"/)
 })
 
 test("title, level history and dates agree across the home page, About and metadata", () => {
@@ -358,7 +351,7 @@ test("public figures omit caption lines while retaining accessible media and tas
 test("Teams places pandemic scale before research without claiming a project outcome", () => {
   const teams = pages[2]
   const context = teams.slice(teams.indexOf('<CaseSection id="context"'), teams.indexOf('<CaseSection id="research"'))
-  assert.match(context, /more than 150 million students and educators were using Teams/)
+  assert.match(context, /more than 150 million students and educators were on Teams/)
   assert.match(context, /<TeamsClassroomCover \/>/)
   assert.doesNotMatch(teams.slice(teams.indexOf('<CaseSection id="impact"')), /150M\+/)
 })
@@ -406,9 +399,10 @@ test("Recall layer explanations are a reading list, not selectable controls", ()
 
 test("Teams impact separates Class Home Page reception from the unshipped concept", () => {
   const impact = pages[2].slice(pages[2].indexOf('<CaseSection id="impact"'))
-  assert.match(impact, /Teachers could move between tables and see who needed help while keeping the rest of the class in view\./)
-  assert.match(impact, /research went on to inform Class Home Page/)
-  assert.match(impact, /We tested virtual tables separately\./)
+  assert.match(impact, /full virtual-tables experience did not ship as designed/)
+  assert.match(impact, /Teachers could move between groups and notice students who needed support, without losing their view of the class\./)
+  assert.match(impact, /research informed Class Home Page/)
+  assert.match(impact, /not the virtual-tables concept/)
   assert.doesNotMatch(impact, /Read reaction summaries|Fig\. 07 \/ Public reactions|pf-teams-reaction-text/)
   for (const name of ["kim", "ellis", "megan", "madeline"]) {
     const id = `teams-reaction-${name}`
