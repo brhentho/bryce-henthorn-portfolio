@@ -1,6 +1,6 @@
 import styles from "@/app/copilot-actions/copilot-actions.module.css"
 import { CaseLayout } from "./CaseLayout"
-import { CaseSection, Pair, Prose, ShinyLink } from "./Blocks"
+import { CaseSection, Pair, Prose, Action } from "./Blocks"
 import { PortfolioMedia } from "./PortfolioMedia"
 
 const chapters = [
@@ -87,7 +87,7 @@ export function CopilotActionsPage() {
         <ul className="pf-sources" aria-label="Public sources">
           {SOURCES.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}
         </ul>
-        <nav className="pf-next" aria-label="Next case"><ShinyLink href="/agents-in-windows">Agents in Windows</ShinyLink></nav>
+        <nav className="pf-next" aria-label="Next case"><Action href="/agents-in-windows">Agents in Windows</Action></nav>
       </CaseSection>
     </CaseLayout>
   )

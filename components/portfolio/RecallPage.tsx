@@ -1,5 +1,5 @@
 import { CaseLayout } from "./CaseLayout"
-import { CaseSection, Pair, Prose, ShinyLink } from "./Blocks"
+import { CaseSection, Pair, Prose, Action } from "./Blocks"
 import { PortfolioMedia } from "./PortfolioMedia"
 import { RecallProvenance } from "./RecallModel"
 
@@ -68,7 +68,7 @@ export function RecallPage() {
       <Prose>
         <p>Microsoft announced Recall in May 2024 and released it in April 2025. The semantic search work carried into the semantic search behind File Explorer and Windows Search.</p>
       </Prose>
-      <nav className="pf-next" aria-label="Next case"><ShinyLink href="/teams-for-education">Teams for Education</ShinyLink></nav>
+      <nav className="pf-next" aria-label="Next case"><Action href="/teams-for-education">Teams for Education</Action></nav>
     </CaseSection>
   </CaseLayout>
 }

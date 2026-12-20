@@ -5,7 +5,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { PERSON } from "@/lib/explore/content"
 import { ContinuityListener } from "../explore/ContinuityLink"
 import { PortfolioLink } from "./PortfolioLink"
-import { GooeyNavigation } from "./GooeyNavigation"
 
 export function PortfolioHeader({ route = "/" }: { route?: string }) {
   const pathname = usePathname()
@@ -53,15 +52,15 @@ export function PortfolioHeader({ route = "/" }: { route?: string }) {
   return <>
     <ContinuityListener />
     <header ref={header} className="fn-nav pf-header" data-portfolio-route={route}>
-      <PortfolioLink className="fn-brand" href="/">{PERSON.name}</PortfolioLink>
-      <GooeyNavigation className="pf-navigation" label="Portfolio" current={current}>
+      <PortfolioLink className="fn-brand" href="/"><span className="pf-link-line">{PERSON.name}</span></PortfolioLink>
+      <nav className="pf-index pf-navigation" aria-label="Portfolio">
         {([{ id: "work", href: "/#work", label: "Work" }, { id: "about", href: "/about", label: "About" },
           { id: "contact", href: "#contact", label: "Contact" }] as const).map(item =>
-          <PortfolioLink key={item.id} href={item.href} data-nav-item={item.id}
+          <PortfolioLink key={item.id} href={item.href}
             aria-current={current === item.id ? item.id === "contact" ? "location" : "page" : undefined}>
-            {item.label}
+            <span>{item.label}</span>
           </PortfolioLink>)}
-      </GooeyNavigation>
+      </nav>
       {notice && <p className="pf-route-status" role="status">{notice}</p>}
     </header>
   </>
@@ -71,7 +70,7 @@ export function PortfolioFooter() {
   return <footer className="pf-footer" id="contact">
     <div className="fn-footer-line">
       <span>{PERSON.name} / {PERSON.location}</span>
-      <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+      <a href={`mailto:${PERSON.email}`}><span className="pf-link-line">{PERSON.email}</span></a>
     </div>
   </footer>
 }

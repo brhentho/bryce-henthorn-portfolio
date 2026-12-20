@@ -1,5 +1,5 @@
 import { CaseLayout } from "./CaseLayout"
-import { CaseSection, Prose, ShinyLink, Split } from "./Blocks"
+import { CaseSection, Prose, Action, Split } from "./Blocks"
 import { PortfolioMedia } from "./PortfolioMedia"
 import { TeamsClassroomCover } from "./TeamsClassroomIllustrations"
 
@@ -107,7 +107,7 @@ export function TeamsPage() {
           <PortfolioMedia id="teams-reaction-madeline" sizes="(max-width: 850px) 88vw, 45vw" />
         </div>
       </div>
-      <nav className="pf-next" aria-label="Next case"><ShinyLink href="/agents-in-windows">Agents in Windows</ShinyLink></nav>
+      <nav className="pf-next" aria-label="Next case"><Action href="/agents-in-windows">Agents in Windows</Action></nav>
     </CaseSection>
   </CaseLayout>
 }

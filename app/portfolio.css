@@ -54,7 +54,6 @@
   border-radius: var(--pf-media-radius);
   box-shadow: var(--pf-media-shadow);
 }
-.portfolio .pf-media-surface > video:focus-visible { outline: 2px solid var(--surface-accent, var(--ring)); outline-offset: 4px; }
 .portfolio .pf-media-surface > video:fullscreen { border-radius: 0; box-shadow: none; max-height: none; }
 .portfolio .pf-media-cutout > img, .portfolio .pf-media-cutout > .pf-media-original > img { filter: var(--pf-cutout-shadow); }
 .portfolio .pf-youtube {
@@ -68,28 +67,27 @@
 .portfolio .pf-youtube :is(iframe, button) { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; }
 .portfolio .pf-youtube button { cursor: pointer; background: transparent; }
 .portfolio .pf-youtube button img { width: 100%; height: 100%; object-fit: cover; }
-.portfolio .pf-youtube button:focus-visible { outline: 2px solid var(--surface-accent, var(--ring)); outline-offset: -4px; }
+/* The frame clips its overflow, so this one ring sits inside the edge. */
+.portfolio .pf-youtube button:focus-visible { outline-offset: -3px; }
+/* Play is a square mark at the poster's lower left with the action's fill. It sits on media, so
+   it keeps fixed ink and paper; the glyph inverts through the fill by difference blending. */
 .portfolio .pf-youtube-play {
   position: absolute;
-  inset: 0;
-  margin: auto;
+  left: 1rem;
+  bottom: 1rem;
   display: grid;
   place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
-  color: var(--paper);
-  transition: scale var(--duration-fast-ui) var(--ease-out-quad);
+  width: 3.5rem;
+  height: 3.5rem;
+  isolation: isolate;
+  color: var(--fn-white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fn-white) 50%, transparent);
+  background: linear-gradient(var(--fn-white), var(--fn-white)) no-repeat 100% 0 / 0% 100%, var(--fn-black);
+  transition: background-size var(--duration-normal-ui) var(--ease-travel);
 }
-@media (hover: hover) {
-  .portfolio .pf-youtube button:hover .pf-youtube-play { scale: 1.06; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portfolio .pf-youtube-play { transition: none; }
-}
+.portfolio .pf-youtube-play svg { mix-blend-mode: difference; }
+.portfolio .pf-youtube button:is(:hover, :focus-visible) .pf-youtube-play { background-position: 0 0, 0 0; background-size: 100% 100%, auto; }
 .portfolio .pf-media > .pf-caption { margin-top: .875rem; }
-.portfolio :is(.pf-caption, .pf-prose, .pf-sources) a { text-decoration: underline; text-underline-offset: .2em; }
 .portfolio .pf-sources { display: grid; gap: .5rem; list-style: none; font: .8125rem/1.6 var(--font-mono); color: var(--text-secondary); }
 .portfolio .fn-case-product .fn-device {
   border: 0;
@@ -128,7 +126,6 @@
 .portfolio .pf-media-request h3 { font-size: 1.125rem; letter-spacing: -.02em; }
 .portfolio .pf-media-request > p:not(.fn-label) { line-height: 1.55; color: var(--text-secondary); font-size: .9375rem; }
 .portfolio .pf-media-error { padding: 1rem; line-height: 1.6; }
-.portfolio .pf-media-error a { text-decoration: underline; }
 .portfolio .pf-decisions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
 .portfolio .pf-decisions article { border: 1px solid var(--rule); padding: 1.5rem; display: grid; gap: 1rem; align-content: start; }
 .portfolio .pf-decisions p { line-height: 1.6; font-size: .9375rem; }

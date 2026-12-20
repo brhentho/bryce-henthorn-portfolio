@@ -56,6 +56,9 @@
   --ease-in-expo:     cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
   --ease-out-quad:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Travel: the route wipe's curve. Anything that crosses the page or a control left to right (the ink
+     panel, action fills, link and index lines) uses it, so every response reads as the wipe. */
+  --ease-travel:      var(--ease-in-out-sine);
   --duration-fast-ui:   180ms;
   --duration-normal-ui: 300ms;
   --duration-enter:     500ms;
@@ -69,8 +72,6 @@
   --stagger-eyebrow:    220ms;
   --pf-reveal-distance: 24px;
   --pf-evidence-distance: 40px;
-  --pf-image-tilt: 2deg;
-  --pf-image-scale: 1.02;
   --pf-media-radius: clamp(12px, 1.1vw, 16px);
   --pf-media-shadow: 0 2px 6px rgb(0 0 0 / .16), 0 18px 42px -16px rgb(0 0 0 / .36);
   --pf-media-drop-shadow: drop-shadow(0 2px 3px rgb(0 0 0 / .16)) drop-shadow(0 clamp(6px, 1vw, 14px) clamp(10px, 1.25vw, 18px) rgb(0 0 0 / .22));
@@ -102,8 +103,6 @@
   --pf-recall-identity-cell: rgb(255 255 255 / .25);
   --pf-teams-initials-ink: #346c6d;
   --pf-evidence-heading-size: clamp(1.75rem, 3vw, 2.5rem);
-  --pf-action-blue: #8eb6ff;
-  --pf-action-purple: #b3a0ff;
 
   /* Hero clip windows. 0.5em vertical clears Inter Tight's ascenders and
      descenders at display leading; 0.25em horizontal clears side bearings

@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 import type { DecisionItem } from "./types"
 export { WorkingDemo as AgentDemo } from "../explore/round-two/Demo"
 export { FrameSelector as AgentKeyframes } from "../explore/round-two/CaseParts"
-export { PortfolioAction as ShinyLink } from "./PortfolioAction"
+export { PortfolioAction as Action } from "./PortfolioAction"
 
 export function CaseSection({ id, title, eyebrow, tone, children, className="" }: {
   id:string; title?:string; eyebrow?:string; tone?:string; children:ReactNode; className?:string

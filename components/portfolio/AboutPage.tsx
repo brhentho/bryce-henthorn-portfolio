@@ -1,4 +1,4 @@
-import { EvidenceReveal, Prose, ShinyLink } from "./Blocks"
+import { EvidenceReveal, Prose, Action } from "./Blocks"
 import { PortfolioShell } from "./PortfolioShell"
 import { PortfolioMedia } from "./PortfolioMedia"
 import { RevealWords } from "../explore/RevealWords"
@@ -50,13 +50,13 @@ export function AboutPage() {
             <span className="fn-label">Test the behavior in context</span>
             <h3>Put the prototype in the shell.</h3>
             <p>On Agents in Windows, I prototyped with engineering and product partners in the actual shell, checking multiple agents and state changes. The hard part was keeping one predictable surface while different teams supplied different progress signals.</p>
-            <ShinyLink href="/agents-in-windows#constraints">Platform tradeoffs</ShinyLink>
+            <Action href="/agents-in-windows#constraints">Platform tradeoffs</Action>
           </article>
           <article>
             <span className="fn-label">Question the starting brief</span>
             <h3>Find the classroom inside the retention problem.</h3>
             <p>On Teams for Education, I led research sessions with educators and students. That work moved the brief from retaining pandemic growth toward the structure people were missing: stable groups, peer conversation and teacher awareness.</p>
-            <ShinyLink href="/teams-for-education#research">Research in practice</ShinyLink>
+            <Action href="/teams-for-education#research">Research in practice</Action>
           </article>
         </div>
       </section>
