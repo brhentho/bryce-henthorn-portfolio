@@ -165,8 +165,8 @@
 .fn-shiny:is(:hover,:focus-visible)::after { opacity: 1; }
 .fn-shiny:focus-visible { --shine-angle: 110deg; }
 .fn-shiny:active { translate: 0 1px; }
-.fn-case-hero { padding: 4rem var(--fn-pad) 3rem; position: relative; }
-.fn .fn-case-title { font-size: clamp(2.5rem, 6vw, 6rem); max-width: 18ch; margin-block: 1.5rem; }
+.fn-case-hero { padding: clamp(5rem, 9vw, 8rem) var(--fn-pad) 3rem; position: relative; }
+.fn .fn-case-title { font-size: clamp(2.5rem, 6vw, 6rem); max-width: 18ch; margin-block: 0 clamp(2rem, 3.5vw, 3rem); }
 .fn-case-product-view { perspective: 1400px; margin-top: 3rem; }
 .fn-case-product { transform-origin: 50% 65%; }
 .fn-case-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 5%; align-items: start; margin-top: 1rem; }
@@ -264,7 +264,7 @@
   .fn-project-annotation { grid-template-columns: 1fr; gap: .75rem; }
   .fn-case-section .xr-option-grid { grid-template-columns: 1fr; }
   .fn-case-section .xr-option-grid .fn-option[data-chosen] { translate: none; }
-  .fn-case-hero { padding-top: 2rem; }
+  .fn-case-hero { padding-top: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fn .fn-shiny { transition: none; }

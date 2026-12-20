@@ -25,12 +25,11 @@ export function CopilotActionsPage() {
       title="Delegating work. Keeping control."
       deck="An agent that operates your apps and files has to stay understandable and interruptible."
       call="We kept the task, its workspace and the takeover action in view together."
-      status="Working draft · narrative for review"
       ledger={[
-        { label: "Role", value: "Product & interaction design" },
-        { label: "Scope", value: "Computer-use patterns, settings & safety" },
-        { label: "Platform", value: "Copilot on Windows 11" },
-        { label: "Milestone", value: "Oct 2025 · experimental, announced" },
+        { label: "Role", value: "Product designer" },
+        { label: "Scope", value: "Computer-use patterns" },
+        { label: "Platform", value: "Windows 11" },
+        { label: "Milestone", value: "Announced Oct 2025" },
       ]}
       hero={{
         src: "/images/copilot-actions/cua-working.png", width: 1504, height: 1024,

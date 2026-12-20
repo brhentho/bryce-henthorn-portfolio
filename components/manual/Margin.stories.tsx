@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Margin>
 export const Default: Story = {
   args: {
     children:
-      "Designer's note: this is what marginalia looks like — quiet, mono, a beat apart from the body copy.",
+      "Designer's note: this is what marginalia looks like: quiet, mono, a beat apart from the body copy.",
   },
 }
 

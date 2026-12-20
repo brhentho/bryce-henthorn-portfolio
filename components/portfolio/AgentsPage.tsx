@@ -44,15 +44,14 @@ export function AgentsPage() {
   return <CaseLayout
     page="agents"
     title="Making AI agents visible and interruptible in Windows."
-    deck="Agent work was scattered across apps, chats and notifications. Windows needed a reliable place to find it—and a clear way to step in."
+    deck="Agent work was scattered across apps, chats and notifications. Windows needed a reliable place to find it, and a clear way to step in."
     call="We anchored agents to the taskbar with one shared set of states."
-    status="Shipped in Windows 11"
     ledger={[
-      { label: "Role", value: "Design lead, Agents in Windows" },
+      { label: "Role", value: "Design lead" },
       { label: "Team", value: "3 engineering partner teams" },
-      { label: "Platform", value: "Windows 11 shell, taskbar, Ask Copilot" },
+      { label: "Platform", value: "Windows 11" },
       { label: "Years", value: "2025–present" },
-      { label: "Shipped", value: "Windows 11 taskbar, Windows.UI.Shell.Tasks API" },
+      { label: "Shipped", value: "Windows 11 taskbar" },
     ]}
     hero={{
       src: "/images/agents/hero-taskbar-attention.png", width: 2000, height: 1125,

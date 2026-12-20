@@ -146,7 +146,7 @@ export const PORTFOLIO_MEDIA: Record<string, MediaItem> = {
     src: "https://sayyacgp8fag7fqj.public.blob.vercel-storage.com/shilpa_0603_03%201.mp4",
     poster: "/images/recall/retrieval-poster.jpg",
     description: "An exploratory search popup places an answer-preview card above text and visual matches.",
-    caption: "Exploratory answer-preview concept alongside retrieved matches. A different query and layout—not a matched comparison, shipped behavior or evidence of a particular backend implementation.",
+    caption: "Exploratory answer-preview concept alongside retrieved matches. A different query and layout, not a matched comparison, shipped behavior or evidence of a particular backend implementation.",
   },
   "recall-announcement": {
     kind: "image", title: "Recall at Build 2024",

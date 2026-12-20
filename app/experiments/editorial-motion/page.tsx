@@ -158,7 +158,7 @@ export default function EditorialMotionExperiment() {
         <p>
           A controlled comparison of motion treatments for the portfolio. Each
           direction preserves the same type, rules, registration marks, and
-          document logic—only the behavior changes.
+          document logic; only the behavior changes.
         </p>
         <a href="#mechanical-aperture" className={styles.begin}>
           BEGIN COMPARISON <span aria-hidden="true">↓</span>

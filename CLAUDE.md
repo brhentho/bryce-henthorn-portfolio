@@ -115,7 +115,7 @@ These were previously locked-in and are now gone. Do not reintroduce them:
 - **The `§ NN / TT` header counter.** `TopBar` is now the "index rail": crosshair + identifier on the left, with `00 WORK` and `01 ABOUT` as the two global sections on the right. Case studies remain children of Work. The active entry's number is the strip's only `--accent-trace` element. The `[data-section]` IntersectionObserver that fed the counter went with it.
 - **The `NOW READING` chip.** `components/manual/NowReading.tsx` is deleted — it derived its label from the eyebrows. Retired alongside the earlier `RevisionHeader` + `ManualNav` + fixed `ProgressIndicator` triple.
 - **`CoverPlate`'s `§ NN / TT` pagination line.** The plate carries its title alone; `total` is now an unused optional prop.
-- **`SpecSheet` borders.** No frame, no per-row rules — rows separate on spacing alone. (The About page's Experience `<dl>` is a *data table*, §2.13, and deliberately keeps its per-row `border-b`.)
+- **`SpecSheet` borders.** No frame, no per-row rules — rows separate on spacing alone. (The About page follows suit as of December 2026: its sections, Experience `<dl>` rows and prior-work block separate on spacing alone.)
 - **The `lede` class.** It was never defined in CSS and is no longer referenced.
 
 Strip rules that frame a *pull-quote or a heading*. Keep rules that are *figure chrome* — the Recall latency strip, the Recall constraints closer, the Agents state lexicon, and the Teams field-interview grid all keep their framing because the designs show it.

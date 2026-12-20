@@ -11,7 +11,7 @@ export const PORTFOLIO_PROJECTS: readonly (Project & { artifactStatus: string })
     ...project,
     image: "/images/recall/hero-text-matches.png", imageWidth: 2000, imageHeight: 1165,
     imageAlt: "Recall text-match results for a presentation with a red barn on a Windows desktop",
-    title: "Finding remembered moments—and understanding why they appeared.", artifactStatus: "Search interaction design",
+    title: "Finding remembered moments and understanding why they appeared.", artifactStatus: "Search interaction design",
   }
   return {
     ...project,

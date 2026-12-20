@@ -31,7 +31,7 @@ export function FakeHero() {
           margin: 0,
         }}
       >
-        Stub hero — the real one renders here once the boot sequence ends.
+        Stub hero. The real one renders here once the boot sequence ends.
       </h1>
     </main>
   )

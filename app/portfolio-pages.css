@@ -313,7 +313,7 @@
 .portfolio .pf-working-examples p:not(.fn-label), .portfolio .pf-about-philosophy p { max-width: 64ch; font-size: 1.0625rem; line-height: 1.7; color: var(--text-secondary); }
 .portfolio .pf-about-philosophy { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
 .portfolio .pf-concurrent { display: block; margin-top: .5rem; }
-.portfolio .pf-prior-work { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; border-top: 1px solid var(--rule); padding-block: 1.5rem; }
+.portfolio .pf-prior-work { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; padding-block: 3rem 0; }
 .portfolio .pf-prior-work dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .portfolio .pf-prior-work dt { font-size: 1.125rem; }
 .portfolio .pf-prior-work dd { margin-top: .75rem; font-family: var(--font-mono); font-size: .8125rem; color: var(--text-secondary); }

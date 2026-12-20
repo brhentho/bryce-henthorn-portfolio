@@ -61,7 +61,7 @@ export function SimCard({ sim, className = "", compact = false, numberMotion = f
             <span aria-hidden="true">{index < state.step ? "✓" : String(index + 1).padStart(2, "0")}</span>
             <span>
               {step}
-              {index < state.step && <span className="sr-only"> — complete</span>}
+              {index < state.step && <span className="sr-only">, complete</span>}
             </span>
           </li>
         ))}

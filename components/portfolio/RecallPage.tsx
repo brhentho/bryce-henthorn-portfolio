@@ -17,13 +17,12 @@ export function RecallPage() {
   return <CaseLayout
     page="recall"
     title="Finding remembered moments, not exact filenames."
-    deck="A chart, a conversation, a half-remembered page. Recall’s search experience had to work with fragments—and make its matches understandable."
+    deck="A chart, a conversation, a half-remembered page. Recall’s search experience had to work with fragments and make its matches understandable."
     call="We separated text and visual matches, kept source context visible, and connected snapshot recovery to capture controls."
-    status="Search relevance & snapshot controls"
     ledger={[
-      { label: "Role", value: "Design lead, Recall search: match types, result cards, delete and capture controls" },
+      { label: "Role", value: "Design lead" },
       { label: "Team", value: "Design, research & ML engineering" },
-      { label: "Platform", value: "Windows 11, Copilot+ PCs" },
+      { label: "Platform", value: "Windows 11" },
       { label: "Years", value: "2023–2025" },
     ]}
     hero={{

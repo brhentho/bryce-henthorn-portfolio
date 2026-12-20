@@ -73,7 +73,7 @@ export function AgentSimulation() {
               {STEPS.map((step, index) => (
                 <li key={step} aria-current={index === state.step ? "step" : undefined} data-done={index < state.step}>
                   <span className="t-mono-caption" aria-hidden="true">{index < state.step ? "✓" : String(index + 1).padStart(2, "0")}</span>
-                  <span className="t-body-sm">{step}{index < state.step && <span className="sr-only"> — complete</span>}</span>
+                  <span className="t-body-sm">{step}{index < state.step && <span className="sr-only">, complete</span>}</span>
                 </li>
               ))}
             </ol>

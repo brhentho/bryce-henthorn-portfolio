@@ -20,9 +20,9 @@ const CASE_LABELS = {
   "copilot-actions": "Copilot Actions",
 } satisfies Record<Exclude<PortfolioPage, "about">, string>
 
-export function CaseLayout({ page, title, deck, call, ledger, hero, chapters, children, status }: {
+export function CaseLayout({ page, title, deck, call, ledger, hero, chapters, children }: {
   page: Exclude<PortfolioPage,"about">; title: string; deck: string; call: string;
-  ledger: readonly LedgerItem[]; hero: HeroImage; chapters: readonly ChapterLink[]; children: ReactNode; status: string
+  ledger: readonly LedgerItem[]; hero: HeroImage; chapters: readonly ChapterLink[]; children: ReactNode
 }) {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
@@ -36,7 +36,6 @@ export function CaseLayout({ page, title, deck, call, ledger, hero, chapters, ch
   return <PortfolioShell page={page}>
     <main id="main">
       <header ref={ref} id="overview" className="fn-case-hero">
-        <p className="fn-label">{CASE_LABELS[page]} / {status}</p>
         <RevealWords as="h1" className="fn-case-title" text={title} />
         <p className="fn-intro">{deck}</p>
         <div className="fn-case-product-view"><motion.figure className="fn-case-product pf-motion" style={reduce ? {rotateX:0,y:0,scale:1} : {rotateX:tilt,y,scale}}>

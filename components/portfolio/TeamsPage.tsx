@@ -16,13 +16,13 @@ export function TeamsPage() {
     page="teams"
     title="A classroom needs more than a video grid."
     deck="Broadcast-style classes made participation and belonging difficult. We explored a more persistent structure for small-group learning."
-    call="We reframed the retention brief around stable groups, peer conversation and teacher awareness—not more features."
-    status="Tested concept"
+    call="We reframed the retention brief around stable groups, peer conversation and teacher awareness, not more features."
     ledger={[
-      { label: "Role", value: "Lead interaction designer, virtual classroom" },
+      { label: "Role", value: "Design lead" },
       { label: "Team", value: "Design, research & engineering" },
+      { label: "Platform", value: "Microsoft Teams" },
       { label: "Years", value: "2020–2021" },
-      { label: "Status", value: "Prototype and concept testing" },
+      { label: "Status", value: "Tested concept" },
     ]}
     hero={{
       src: "/images/teams/hero-classroom-groups.png", width: 2000, height: 1075,
@@ -57,7 +57,7 @@ export function TeamsPage() {
           <div>
             <p className="fn-label">Student sessions</p>
             <h3>A sense of belonging.</h3>
-            <p>Students missed group activities, talking with friends, and feeling part of a class—not simply being present on a call.</p>
+            <p>Students missed group activities, talking with friends, and feeling part of a class, not simply being present on a call.</p>
           </div>
         </div>
       </figure>

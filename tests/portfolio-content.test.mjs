@@ -210,9 +210,8 @@ test("Agents shows the three taskbar explorations as one strip and the five stat
 test("Agents outcome states what shipped and links Microsoft's sources", () => {
   const agents = pages[0]
   const impact = sectionsOf(agents).find(section => section[1] === "impact")[0]
-  assert.match(agents, /status="Shipped in Windows 11"/)
-  assert.match(agents, /\{ label: "Role", value: "Design lead, Agents in Windows" \}/)
-  assert.match(agents, /\{ label: "Shipped", value: "Windows 11 taskbar, Windows\.UI\.Shell\.Tasks API" \}/)
+  assert.match(agents, /\{ label: "Role", value: "Design lead" \}/)
+  assert.match(agents, /\{ label: "Platform", value: "Windows 11" \}/)
   assert.match(impact, /title="What shipped\."/)
   assert.match(impact, /Windows\.UI\.Shell\.Tasks/)
   for (const href of ["learn.microsoft.com/en-us/uwp/api/windows.ui.shell.tasks", "blogs.windows.com/windows-insider/2025/12/19/", "release-notes#july-01-2026"]) {
@@ -229,8 +228,7 @@ test("Recall keeps the device trial, the paired recovery dialogs and the securit
   assert.equal((recall.match(/id="recall-search"/g) ?? []).length, 1)
   assert.match(trust, /Two decisions, kept separate on purpose\./)
   assert.match(recall, /2024\/09\/27\/update-on-recall-security-and-privacy-architecture/)
-  assert.match(recall, /status="Search relevance & snapshot controls"/)
-  assert.match(recall, /Design lead, Recall search: match types, result cards, delete and capture controls/)
+  assert.match(recall, /\{ label: "Role", value: "Design lead" \}/)
 })
 
 test("title, level history and dates agree across the home page, About and metadata", () => {
@@ -260,7 +258,6 @@ test("Copilot draft uses the shared case shell without lifting its publication h
   assert.match(route, /<PortfolioScope><CopilotActionsPage \/><\/PortfolioScope>/)
   assert.match(draft, /<CaseLayout\s+page="copilot-actions"/)
   assert.match(read("components/portfolio/CaseLayout.tsx"), /"copilot-actions": "Copilot Actions"/)
-  assert.match(draft, /status="Working draft/)
   assert.match(read("app/copilot-actions/layout.tsx"), /robots: \{ index: false, follow: false \}/)
   assert.doesNotMatch(read("components/portfolio/PortfolioHome.tsx"), /href=["']\/copilot-actions/)
   for (const { 1: id } of draft.matchAll(/\{ id: "([^"]+)", label:/g)) {

@@ -135,8 +135,8 @@
 .portfolio .pf-about-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8%; align-items: center; padding-bottom: var(--fn-room); }
 .portfolio .pf-about-hero h1 { font-size: clamp(3rem,6vw,6rem); margin-block: 1.5rem; }
 .portfolio .pf-about-hero img { width: 100%; height: auto; }
-.portfolio .pf-about-section { padding-block: 3rem; display: grid; gap: 2rem; border-top: 1px solid var(--rule); }
-.portfolio .pf-experience > div { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+.portfolio .pf-about-section { padding-block: clamp(3.5rem, 6vw, 5.5rem); display: grid; gap: 2rem; }
+.portfolio .pf-experience > div { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; padding-block: 1.75rem; }
 .portfolio .pf-experience dd { display: grid; gap: .75rem; }
 .portfolio .pf-experience p { line-height: 1.65; }
 .portfolio .pf-next { display: flex; gap: 1rem; flex-wrap: wrap; padding-block: 2rem; }
