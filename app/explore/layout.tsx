@@ -7,7 +7,7 @@ import "./explore.css"
 import "./effects.css"
 
 export const metadata: Metadata = {
-  title: "Explorations | Bryce Henthorn",
+  title: "Explorations",
   robots: { index: false, follow: false },
 }
 

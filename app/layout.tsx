@@ -6,6 +6,7 @@ import {
   RouteTransitionBoundary,
 } from "@/components/manual"
 import { PortfolioFrame } from "@/components/portfolio/Navigation"
+import { HOME_TITLE, SITE_DESCRIPTION, SITE_INK, SITE_NAME, SITE_URL } from "@/lib/portfolio/meta"
 import "./globals.css"
 import "./recall/recall.css"
 
@@ -48,30 +49,19 @@ const jetbrainsMono = localFont({
   variable: "--font-jetbrains-mono",
 })
 
+// Site-wide defaults only. Each public route states its own title, description and sharing
+// preview through pageMetadata() (lib/portfolio/meta.ts) and its own opengraph-image.tsx; icons come
+// from app/icon.tsx and app/apple-icon.tsx, and the manifest from app/manifest.ts.
 export const metadata: Metadata = {
-  title: "Bryce Henthorn | Senior Product Designer, Windows AI",
-  description:
-    "Designing human-AI systems at enterprise scale in Windows. Product designer focused on interaction architecture, ambient agents, and scalable system design.",
-  icons: {
-    icon: [
-      { url: "/images/projects/favicons/Favicon-Light.png", media: "(prefers-color-scheme: light)" },
-      { url: "/images/projects/favicons/Favicon-Dark.png", media: "(prefers-color-scheme: dark)" },
-    ],
-    apple: "/images/projects/favicons/Favicon-Light.png",
-  },
-  openGraph: {
-    title: "Bryce Henthorn | Senior Product Designer, Windows AI",
-    description:
-      "Designing human-AI systems at enterprise scale in Windows. Product designer focused on interaction architecture, ambient agents, and scalable system design.",
-    type: "website",
-    url: "https://bhenthorn.com",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
 }
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0B0C",
+  themeColor: SITE_INK,
 }
 
 export default function RootLayout({

@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/portfolio/meta"
 import "../recall/recall.css"
 
-export const metadata: Metadata = {
-  title: "Teams for Education | Bryce Henthorn",
-  description: "A tested virtual-classroom concept exploring persistent small groups, teacher orchestration, and shared materials.",
-}
+export const metadata: Metadata = pageMetadata("teams")
 
 export default function TeamsForEducationLayout({ children }: { children: React.ReactNode }) {
   return children

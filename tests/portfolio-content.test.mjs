@@ -233,7 +233,11 @@ test("Recall keeps the device trial, the paired recovery dialogs and the securit
 
 test("title, level history and dates agree across the home page, About and metadata", () => {
   const about = pages[3]
-  assert.equal(read("app/layout.tsx").split("Bryce Henthorn | Senior Product Designer, Windows AI").length - 1, 2)
+  // The home title is assembled once from the person record, and the layout takes it from there.
+  assert.match(read("lib/explore/content.ts"), /role: "Senior Product Designer, Windows AI"/)
+  assert.match(read("lib/portfolio/meta.ts"), /HOME_TITLE = `\$\{PERSON\.name\} \| \$\{PERSON\.role\}`/)
+  assert.match(read("app/layout.tsx"), /title: \{ default: HOME_TITLE, template: `%s \| \$\{SITE_NAME\}` \}/)
+  assert.doesNotMatch(read("lib/portfolio/meta.ts") + read("app/layout.tsx"), /ambient agents|Product designer focused/)
   assert.doesNotMatch(read("components/explore/final/FinalHome.tsx"), /\/ Microsoft \/ Senior Product Designer</)
   assert.match(about, /Senior Product Designer, Windows AI at Microsoft\./)
   assert.match(about, /Microsoft \/ 2017–present/)
@@ -446,4 +450,33 @@ test("case studies share one ledger, one heading style and the team voice", () =
   assert.equal(recall.split("released it in April 2025").length - 1, 1, "Recall states its dates once")
   assert.doesNotMatch(recall, /connected snapshot recovery/)
   assert.match(recall, /carried into the semantic search behind File Explorer and Windows Search/)
+})
+
+test("every public route has its own metadata and sharing image, built from its own copy", () => {
+  const meta = read("lib/portfolio/meta.ts")
+  const routes = { home: "app", about: "app/about", agents: "app/agents-in-windows", recall: "app/recall", teams: "app/teams-for-education" }
+  for (const [key, dir] of Object.entries(routes)) {
+    const source = read(key === "home" ? "app/page.tsx" : `${dir}/layout.tsx`)
+    assert.match(source, new RegExp(`metadata: Metadata = pageMetadata\\("${key}"\\)`))
+    assert.match(read(`${dir}/opengraph-image.tsx`), new RegExp(`pageImage\\("${key}"\\)`))
+  }
+  // Headline, summary and years on the preview are the case page's own title, deck and ledger.
+  for (const [index, key] of ["agents", "recall", "teams"].entries()) {
+    const entry = meta.slice(meta.indexOf(`  ${key}: {`), meta.indexOf("  },", meta.indexOf(`  ${key}: {`)))
+    const headline = entry.match(/headline: "([^"]+)"/)[1], description = entry.match(/description: "([^"]+)"/)[1]
+    const years = entry.match(/caseLabel\("[a-z]+", "([^"]+)"\)/)[1]
+    assert.ok(pages[index].includes(`title="${headline}"`), `${key} headline`)
+    assert.ok(pages[index].includes(`deck="${description}"`), `${key} description`)
+    assert.ok(pages[index].includes(`{ label: "Years", value: "${years}" }`), `${key} years`)
+  }
+  assert.match(pages[3], /text="A systems thinker\." \/><br \/><RevealWords as="span" text="A hands-on designer\."/)
+  // One black for browser chrome, the manifest and generated images.
+  assert.match(meta, /SITE_INK = "#0b0d12"/)
+  assert.match(read("app/globals.css"), /--fn-black: #0b0d12;/)
+  assert.match(read("app/layout.tsx"), /themeColor: SITE_INK/)
+  assert.match(read("app/manifest.ts"), /background_color: SITE_INK,\s+theme_color: SITE_INK/)
+  assert.equal(existsSync(new URL("../public/manifest.json", import.meta.url)), false)
+  for (const dir of ["explore", "experiments", "copilot-actions"]) {
+    assert.match(read(`app/${dir}/layout.tsx`), /robots: \{ index: false, follow: false \}/)
+  }
 })

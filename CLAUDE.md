@@ -156,6 +156,28 @@ these; do not add a fourth or give one control its own effect.
   to About. Order and theses come from `lib/portfolio/routes.ts`; do not hard-code them per page.
 - **Not found:** `app/not-found.tsx` uses the same shell, with one Action back home.
 
+### Sharing previews and metadata (December 2026)
+
+- **One source:** `lib/portfolio/meta.ts`. Each public route (home, About, the three cases) sets
+  `metadata = pageMetadata(key)` and has its own `opengraph-image.tsx` calling `pageImage(key)`.
+  Headline, description and years there are the page's own on-page copy (a test keeps them in
+  step); do not write separate marketing copy for previews.
+- **Titles:** `Page | Bryce Henthorn` through the root template; the home page is
+  `Bryce Henthorn | Senior Product Designer, Windows AI`. Child layouts give the page name only.
+- **Open Graph and Twitter do not merge across layouts**, so `pageMetadata` states both in full.
+  The root layout holds only site defaults; routes without their own entry (archive, drafts,
+  404) fall back to the home image and are `noindex` (`/explore`, `/experiments`,
+  `/copilot-actions`, not-found).
+- **Images** (`lib/portfolio/og.tsx`) are static at build: ink ground, mono label, the page
+  headline in Inter Tight, a ruled name line. Satori cannot read WOFF2 or variable fonts, so
+  `InterTight-Medium-latin.ttf` and `JetBrainsMono-Regular-latin.ttf` are static instances cut
+  from the self-hosted variable files beside them (fontTools `varLib.instancer`, `wght` 500 and
+  400). Regenerate them if the variable files change.
+- **One black:** `SITE_INK` (`--fn-black`, `#0b0d12`) for `theme-color`, the manifest and
+  generated images. **Icons:** the BH monogram from `app/icon.tsx` (32, 192, 512) and
+  `app/apple-icon.tsx` (180), each drawn at its real size; `app/manifest.ts` replaces the old
+  `public/manifest.json`. The v0 starter icons and placeholders are removed.
+
 The shiny pill links, gooey navigation highlight, pointer image tilt, case-hero tilt-to-flat and
 layered vertical project entrances were replaced by this grammar on public routes. They remain
 only in the archived `/explore/*` routes; do not bring them back to public pages.

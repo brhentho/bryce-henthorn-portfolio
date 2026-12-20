@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/portfolio/meta"
 import "../recall/recall.css"
 
-export const metadata: Metadata = {
-  title: "About | Bryce Henthorn",
-  description: "Bryce Henthorn, Senior Product Designer, Windows AI at Microsoft. Working approach, selected experience, and contact.",
-}
+export const metadata: Metadata = pageMetadata("about")
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return children
