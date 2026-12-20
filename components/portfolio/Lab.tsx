@@ -173,6 +173,8 @@ function LabDialog({ ref, onIndex }: { ref: { current: LabDialogHandle | null };
   const scrim = useRef<HTMLDivElement>(null)
   const study = LAB_STUDIES[index]
   const media = labMedia(study.slug)
+  const indexRef = useRef(index)
+  indexRef.current = index
 
   const flight = (from: DOMRect, to: DOMRect) => {
     // Tiles show a 3:2 centre crop of the 16:9 stage: match heights and clip the sides.
@@ -231,7 +233,9 @@ function LabDialog({ ref, onIndex }: { ref: { current: LabDialogHandle | null };
     element.close()
     closing.current = false
     onIndex(null)
-    origin.current?.closest("a")?.focus({ preventScroll: true })
+    // Back to the tile of the study that was showing, which may not be the one that opened the dialog.
+    const tile = document.querySelector<HTMLElement>(`#lab-${CSS.escape(LAB_STUDIES[indexRef.current].slug)} a`) ?? origin.current?.closest("a")
+    tile?.focus({ preventScroll: true })
   }, [onIndex])
 
   const dismiss = useCallback(() => {

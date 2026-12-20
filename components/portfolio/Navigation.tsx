@@ -12,9 +12,9 @@ import { CASE_ROUTES, isPortfolioFramePath } from "@/lib/portfolio/routes"
  * under the wipe panel) and once on ink (`inert`, above the panel), so the route wipe changes the
  * header's ground along its own edge while the header itself never moves or remounts.
  */
-function HeaderFace({ pathname, inert = false }: { pathname: string; inert?: boolean }) {
+function HeaderFace({ pathname, inLab = false, inert = false }: { pathname: string; inLab?: boolean; inert?: boolean }) {
   const project = CASE_ROUTES.find(route => route.href === pathname)
-  const current = pathname === "/about" ? "about" : pathname === "/" || pathname === "/copilot-actions" || project ? "work" : undefined
+  const current = pathname === "/about" ? "about" : pathname === "/" && inLab ? "lab" : pathname === "/" || pathname === "/copilot-actions" || project ? "work" : undefined
   // From a case study, Work returns to that project on the home page instead of the first one.
   const work = project ? `/#work-${project.slug}` : "/#work"
   const Tag = inert ? "div" : "header"
@@ -43,6 +43,7 @@ export function PortfolioFrame() {
   const pathname = usePathname()
   const frame = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState("")
+  const inLab = useLabInView(pathname)
   const visible = isPortfolioFramePath(pathname)
   useLayoutEffect(() => {
     const element = frame.current
@@ -72,14 +73,35 @@ export function PortfolioFrame() {
       <ContinuityListener />
       <a className="xp-skip" href="#main">Skip to content</a>
       <div className="fn-environment fn-concept fn-synthesis" data-pf-frame-ground data-ground="dark">
-        <HeaderFace pathname={pathname} />
+        <HeaderFace pathname={pathname} inLab={inLab} />
         {notice && <p className="pf-route-status" role="status">{notice}</p>}
       </div>
     </div>
     <div className="portfolio xr fn fn-environment fn-concept fn-synthesis pf-frame-ink" data-pf-frame-ink data-ground="dark" aria-hidden="true" inert>
-      <HeaderFace pathname={pathname} inert />
+      <HeaderFace pathname={pathname} inLab={inLab} inert />
     </div>
   </>
+}
+
+/** On the home page, the index holds Lab while the Lab chapter crosses the middle of the viewport. */
+function useLabInView(pathname: string) {
+  const [inLab, setInLab] = useState(false)
+  useEffect(() => {
+    setInLab(false)
+    if (pathname !== "/") return
+    let observer: IntersectionObserver | null = null
+    let frame = 0, tries = 0
+    // The route content mounts after the frame, so look for the chapter over a few frames.
+    const attach = () => {
+      const lab = document.getElementById("lab")
+      if (!lab) { if (++tries < 60) frame = requestAnimationFrame(attach); return }
+      observer = new IntersectionObserver(([entry]) => setInLab(entry.isIntersecting), { rootMargin: "-50% 0px -50% 0px" })
+      observer.observe(lab)
+    }
+    attach()
+    return () => { cancelAnimationFrame(frame); observer?.disconnect() }
+  }, [pathname])
+  return inLab
 }
 
 export function PortfolioFooter() {
