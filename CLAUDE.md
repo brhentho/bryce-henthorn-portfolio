@@ -76,7 +76,8 @@ runtime state; archived exploration palette parameters remain compatibility data
 - **Aliases** — `--bg` `--fg` `--ring`, and `--font-display` / `--font-body` /
   `--font-mono`
 - **Motion** — `--ease-out-expo` (entrances), `--ease-in-expo` (exits),
-  `--ease-in-out-sine` (mechanical apertures), `--ease-out-quad` (short UI state);
+  `--ease-in-out-sine` (mechanical apertures), `--ease-travel` (the route wipe and control
+  fills/lines; aliases the sine curve), `--ease-out-quad` (short UI state);
   `--duration-fast-ui` 180ms, `--duration-normal-ui` 300ms, `--duration-enter`
   500ms, `--duration-slow-ui` 700ms, `--duration-ambient` 3000ms;
   `--duration-route` / `--duration-hero` 500ms, `--stagger-word` 32ms,
@@ -85,7 +86,8 @@ runtime state; archived exploration palette parameters remain compatibility data
 - **Hero clip** — `--hero-clip-hidden` / `--hero-clip-shown`. Shared by the CSS
   reveal and the route-exit animation in `lib/page-transition.ts`. The shown
   window must stay at ≥0.5em vertical / 0.25em horizontal overhang or glyphs
-  get shaved.
+  get shaved. `--reveal-clip-hidden` / `--reveal-clip-shown` are the block-sized pair for scroll
+  reveals and hero arrivals; the 4rem overhang clears media shadows.
 - **Leading** — `--leading-display-xl` 0.92, `--leading-display` 0.94,
   `--leading-heading-1/2/3`, `--leading-body` 1.6, `--leading-mono`. Display
   leading never drops below 0.92.
@@ -100,11 +102,41 @@ global focus ring are outside it too. That is why the tokens sit at `:root`.
 `@layer base` is a compile-time dependency on them, so removing either breaks the
 build. Note that `--color-border` is the 12% `--rule-hairline` tier, not `--rule`.
 
-The approved ASCII idle/pointer treatment, layered project entrances, product tilt-to-flat
-reveals and shiny case links are intentional. Vary body motion according to the case's
-argument, not a component checklist. Do not add cursor replacement, unsolicited
-marquees or competing decorative scenes. Never reintroduce opaque section bands
+The approved ASCII idle/pointer treatment is intentional. Do not add cursor replacement,
+unsolicited marquees or competing decorative scenes. Never reintroduce opaque section bands
 as a substitute for the selected continuous page environment.
+
+### Controls and motion grammar (December 2026)
+
+Public routes have **three control types and one motion**. Everything interactive is one of
+these; do not add a fourth or give one control its own effect.
+
+- **Text link** (prose, captions, sources, footer email; the wordmark is the same link with no
+  resting rule): a 1px `--rule-strong` rule at rest; on hover/focus a 1px `currentColor` line
+  draws left to right over it and, on leave, carries out to the right.
+- **Action** (`PortfolioAction`, exported from `Blocks` as `Action`): square, 1px `--rule-strong`
+  hairline, transparent, mono label voice (same as `.fn-label`) plus a direction arrow
+  (→ page, ↓ anchor, ↗ external). On hover/focus a `--text-primary` fill wipes in from the left,
+  the label inverting along the fill's edge, and on leave carries out to the right. No press
+  offset. Hovering a home project image fills its paired action; the image has no effect of its
+  own. The YouTube play mark is the same square fill.
+- **Index** (header navigation and the case chapter rail): stationary mono labels; the current
+  entry holds a 1px `--text-primary` line, a hovered or focused entry draws one left to right.
+- **Focus:** one ring, 2px `--surface-accent` (the environment's ground-aware accent; `--ring`
+  fails 3:1 on paper) at 3px offset. The `.fn-environment[data-crossing]` override to
+  `--text-primary` stays.
+- **Arrival:** everything that arrives resolves left to right behind a clip, as the hero words
+  do after the route wipe: scroll reveals (`PortfolioReveals`), home project copy and images,
+  the case hero deck and product, and the About portrait. Same `--duration-enter`,
+  `--ease-out-expo` and `--stagger-word` / `--stagger-eyebrow` as the hero. No vertical rises,
+  scale-ins, tilts or parallax.
+- **Curves:** `--ease-out-expo` arrives, `--ease-in-expo` leaves, `--ease-travel` crosses (the
+  route panel and every control fill or line). Control responses run over `--duration-normal-ui`.
+- Reduced motion: controls change state without travel; arrivals are static.
+
+The shiny pill links, gooey navigation highlight, pointer image tilt, case-hero tilt-to-flat and
+layered vertical project entrances were replaced by this grammar on public routes. They remain
+only in the archived `/explore/*` routes; do not bring them back to public pages.
 
 ### Retired in the August 2026 revision
 

@@ -128,14 +128,16 @@ Do not mechanically apply one background ramp or one case-body template to every
 
 | Page | Argument order | Layout and motion |
 |---|---|---|
-| Home | Promise -> Agents -> Recall -> tested Teams concept -> approach -> contact | Preserve ASCII, layered project entrances and continuous atmosphere; clean linked product images with bounded pointer response, then staggered Approach |
+| Home | Promise -> Agents -> Recall -> tested Teams concept -> approach -> contact | Preserve ASCII and continuous atmosphere; project copy and clean linked product images arrive with the shared left-to-right resolve, image hover fills the chapter's action, then staggered Approach |
 | Agents | Fragmentation -> taskbar explorations -> dispatch/monitor/return -> state contract -> platform constraints -> what was established | Scattered task-pill field (2.8, floating exception), exploration narrative beside grouped taskbar cutouts (2.4, floating exception), actual recording and state legend; no public workflow simulator; dark opening fades to light at constraints and stays light through the ending |
 | Recall | Fragmentary memory -> capture/index model -> cards as moments -> merged-ranking problem -> match types and provenance -> search latency -> RAG tradeoff -> privacy boundary -> milestone | Floating Recall identity beside the opening prose (2.4), floating four-layer model with hover/focus emphasis (2.5/2.7), screenshot-led hierarchy beside six card explorations (2.4, cutout exception), reversed ranking split (2.4), full reading-width provenance (2.8) with three-column annotations (2.13, stacked on mobile), latency and RAG reading columns with supporting recordings (2.3), privacy pair and full reading-width announcement (2.8); mainly ink/graphite |
 | Teams | Pandemic scale -> classroom chapter break -> research reframes brief -> alternatives -> prepare groups -> live orchestration -> shared continuity -> tested outcome and Class Home Page | Intro scale strip (2.9), class-wide avatar cover (2.10), curated research evidence strip (2.9), workflow finding/intent table (2.13), conceptual schematic and correctly placed recordings; impact uses an annotated split plate (2.4) followed by public-reaction evidence (2.6, floating exception: staggered, lightly overlapping original posts with attribution in each image and no separate caption or summary block, stacked without overlap on narrow screens); dark opening to warm-paper research/body |
 | About | Person -> concrete working examples -> concurrent experience -> concise philosophy -> contact | Portrait split, grouped working-example/ledger arrivals and shared neutral ink; no warm-brown override or product simulation |
 
-Public navigation uses a name-only wordmark and a gooey moving highlight with
-stationary labels/targets. Cross-page pointer navigation uses an editorial ink
+Public navigation uses a name-only wordmark and stationary mono index labels;
+the current entry holds a 1px line and hovered or focused entries draw one left
+to right (see the controls and motion grammar in `CLAUDE.md`). Scroll reveals use
+the same left-to-right clip. Cross-page pointer navigation uses an editorial ink
 wipe; the existing headline resolve follows it. Keyboard/reduced-motion
 navigation remains direct, and local anchors do not trigger a page wipe.
 Public images, recordings and diagrams omit standalone caption lines, including
@@ -221,8 +223,9 @@ playback/error notices outside the device. No additional device motion is added.
 
 The four shared case-study heroes (Agents, Recall, Teams, and the unpublished
 Copilot Actions draft) reuse this shell with an opt-in slim laptop base inside
-the existing Hero Header (2.1). Screen, bezel, and base share the existing
-tilt-to-flat scroll transform; reduced motion shows the settled device.
+the existing Hero Header (2.1). Screen, bezel, and base arrive together, flat,
+with the shared left-to-right resolve after the title; reduced motion shows the
+settled device.
 Hero images fit the 16:9 aperture without stretching or cropping, with quiet
 letterboxing where needed. The Copilot Actions original-image link remains
 available. Homepage cards, archived explorations, and body-media opt-ins are

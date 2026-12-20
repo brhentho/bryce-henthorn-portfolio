@@ -42,9 +42,12 @@ items. No fabricated research, metrics or completed-media claims fill those gaps
 
 ## Public interaction polish
 
-- The public header is a name-only home link. Work/About/Contact share a gooey
-  highlight that moves independently of text and click targets. Primary and quiet
-  actions share the cursor-responsive edge, mono labels, focus and press treatment.
+- The public header is a name-only home link. Controls follow the December 2026
+  grammar in `CLAUDE.md`: three types (text link, action, index), all square, whose
+  hover/focus response fills or draws left to right like the route wipe. Work/About/
+  Contact are index entries: stationary mono labels, a 1px line held by the current
+  entry and drawn on hover or focus. Actions are square hairline links with a mono
+  label and arrow; an ink fill wipes across and the label inverts along its edge.
 - Public navigation stays sticky at every scroll depth. An opaque environment
   backing protects link contrast; the scrolled surface tint and divider fade over
   the fast UI duration. Keyboard and reduced-motion scrolling settle directly.
@@ -56,23 +59,28 @@ items. No fabricated research, metrics or completed-media claims fill those gaps
   without numbered dates or proof labels. The redundant hero action is omitted;
   Work navigation and the skip link remain. The Approach heading aligns with its
   body inset on desktop and stacks on narrow screens. Archives are unchanged.
-- Homepage case-study actions use content-matched blue (Agents) and purple
-  (Recall and Teams) accents for their shine, hover wash and keyboard focus.
-- Case progress rails share the site navigation's gooey highlight for active,
-  hovered and focused links, including wrapped mobile rows. Keyboard and
-  reduced-motion changes settle directly; section links retain native anchors.
+- Homepage case-study actions are the same action as everywhere else, in the
+  environment's own ink; there are no per-project accent colours. One focus ring
+  (2px environment accent, 3px offset) serves every control.
+- Case progress rails are the same index as the site navigation: the current
+  chapter number holds the line, hovered and focused numbers draw one, including
+  in wrapped mobile rows. Reduced motion changes state without travel; section
+  links retain native anchors.
 - `PortfolioLink` selects the public editorial wipe in the existing transition
   coordinator. The opaque panel covers the route commit and continues offscreen
   before the headline resolves. Public links do not also start an artifact morph.
   Keyboard/reduced-motion navigation is direct; local anchors remain local and
   cross-page hashes receive the correct scroll position and focus. Interrupted
   and uncommitted navigation releases the shield, with an explicit recovery message.
-- Homepage project images link to their cases and have a bounded pointer response
-  nested separately from the approved scroll transforms. Synthetic window bars and
+- Homepage project images link to their cases. Hovering an image fills the
+  chapter's action; the image itself does not tilt or scale. Project copy and
+  images arrive with the shared left-to-right resolve. Synthetic window bars and
   homepage image captions are removed; archived figures keep both. Approach stays
   at the bottom and its heading, introduction and principles arrive in groups.
 - `PortfolioReveals` progressively enhances reading/evidence groups without hiding
-  server-rendered content. Text keeps its contrast during movement. Focus, deep
+  server-rendered content: only script, and only with motion allowed, parks content
+  that is fully below the fold. Each group resolves left to right behind a clip
+  (the hero-word keyframe at block size), not with a vertical rise. Focus, deep
   links and reduced-motion changes settle content; videos remain user controlled.
 - Recall uses a four-plane SVG capture/index model: local Figma capture
   and meaning artwork/icons, native OCR/index geometry in the same isometric
@@ -175,8 +183,9 @@ A bounded technical review passed; computed Teams evidence contrast was at least
   and explicit rectangular versus cutout treatment. Captions, notices and
   annotations are not included in the visual surface's shadow or clipping.
 - Homepage shadows surround the composited, scroll-clipped picture; public mask
-  corners use the shared radius. Existing travel, hover response and timings
-  remain intact. Archive masks and media styles are unchanged.
+  corners use the shared radius. (December 2026: the public scroll clip, travel
+  and hover response were replaced by the shared resolve; timings are unchanged.)
+  Archive masks and media styles are unchanged.
 - Agents' constraints composition, taskbar PNGs and Recall's card collage stay
   transparent, with light silhouette-aware depth. Vector schematics and status
   icons remain crisp. Native video focus remains visible; fullscreen is unrounded.
