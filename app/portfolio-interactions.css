@@ -131,12 +131,23 @@ body:has(.portfolio .fn-environment[data-crossing]) > .noise { opacity: 0; }
 .portfolio .fn-device-image img { border-radius: var(--pf-media-radius); }
 .portfolio .fn-environment[data-crossing] .fn-project-plate { filter: none; }
 
-@keyframes pf-portrait-in {
-  from { opacity: .55; transform: translateY(var(--pf-reveal-distance)) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* ── Arrival ───────────────────────────────────────────────────────────────────────────────
+   Everything that arrives resolves left to right behind a clip, as the hero words do after the
+   route wipe. PortfolioReveals runs it on scroll; .pf-arrive runs it once under a hero, holding
+   until the wipe has cleared. Content waiting below the fold is parked in the hidden state so the
+   resolve starts clean. That state is only ever set by script, and only when motion is allowed. */
+@keyframes pf-resolve-in {
+  from { opacity: .35; clip-path: var(--reveal-clip-hidden); }
+  to { opacity: 1; clip-path: var(--reveal-clip-shown); }
 }
-.portfolio .pf-portrait { animation: pf-portrait-in var(--duration-enter) var(--ease-out-expo) var(--stagger-eyebrow) backwards; }
-html[data-route-style="portfolio"] .portfolio .pf-portrait { animation-play-state: paused; }
+.portfolio :is(.pf-arrive, .pf-portrait) {
+  animation: pf-resolve-in var(--duration-enter) var(--ease-out-expo) calc(var(--stagger-eyebrow) * var(--pf-arrive-step, 1)) backwards;
+}
+.portfolio :is(.pf-about-hero .pf-prose, .pf-portrait) { --pf-arrive-step: 2; }
+html[data-route-style="portfolio"] .portfolio :is(.pf-arrive, .pf-portrait) { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio [data-pf-pending] { opacity: .35; clip-path: var(--reveal-clip-hidden); }
+}
 @media (max-width: 540px) {
   .portfolio .fn-nav { gap: .5rem; }
   .portfolio .pf-navigation > a { padding-inline: .75rem; }
@@ -146,5 +157,5 @@ html[data-route-style="portfolio"] .portfolio .pf-portrait { animation-play-stat
   .portfolio .pf-recall-stage::before,
   .portfolio :is(.pf-caption, .pf-prose, .pf-sources, .pf-media-error) a:not(.pf-action),
   .portfolio .pf-header[data-pointer-scroll]::before { transition: none; }
-  .portfolio .pf-portrait { animation: none; }
+  .portfolio :is(.pf-arrive, .pf-portrait) { animation: none; }
 }

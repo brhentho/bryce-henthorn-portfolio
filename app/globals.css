@@ -70,8 +70,6 @@
      these are the defaults and the documented scale. */
   --stagger-word:       32ms;
   --stagger-eyebrow:    220ms;
-  --pf-reveal-distance: 24px;
-  --pf-evidence-distance: 40px;
   --pf-media-radius: clamp(12px, 1.1vw, 16px);
   --pf-media-shadow: 0 2px 6px rgb(0 0 0 / .16), 0 18px 42px -16px rgb(0 0 0 / .36);
   --pf-media-drop-shadow: drop-shadow(0 2px 3px rgb(0 0 0 / .16)) drop-shadow(0 clamp(6px, 1vw, 14px) clamp(10px, 1.25vw, 18px) rgb(0 0 0 / .22));
@@ -109,6 +107,10 @@
      that negative tracking pushes outside the word box. */
   --hero-clip-hidden: inset(-0.5em 100% -0.5em -0.25em);
   --hero-clip-shown:  inset(-0.5em -0.25em -0.5em -0.25em);
+  /* The same left-to-right resolve for blocks (scroll reveals, hero deck and product, portrait).
+     The 4rem overhang clears media shadows, so nothing pops when the clip is released. */
+  --reveal-clip-hidden: inset(-4rem 100% -4rem -4rem);
+  --reveal-clip-shown:  inset(-4rem);
 
   /* ═══ Leading ═══
      Display leading floors at 0.92: below that, Inter Tight descenders on one

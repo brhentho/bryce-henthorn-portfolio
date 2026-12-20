@@ -39,15 +39,14 @@ export function PortfolioReveals() {
           settle(element)
           continue
         }
-        delete element.dataset.pfPending
-        const evidence = element.dataset.pfReveal === "evidence"
-        const distance = root.getPropertyValue(evidence ? "--pf-evidence-distance" : "--pf-reveal-distance").trim()
         const siblings = Array.from(element.parentElement?.children ?? [])
         const index = Math.max(0, siblings.filter(sibling => sibling instanceof HTMLElement && elements.includes(sibling)).indexOf(element)) % 4
+        // The route transition's resolve: one left-to-right clip for every block, text or evidence.
         const animation = element.animate([
-          { transform: `translateY(${distance}) scale(${evidence ? .97 : 1})` },
-          { transform: "translateY(0) scale(1)" },
+          { opacity: .35, clipPath: root.getPropertyValue("--reveal-clip-hidden").trim() },
+          { opacity: 1, clipPath: root.getPropertyValue("--reveal-clip-shown").trim() },
         ], { duration, delay: index * stagger, easing: root.getPropertyValue("--ease-out-expo").trim(), fill: "backwards" })
+        delete element.dataset.pfPending
         animations.set(element, animation)
         void animation.finished.then(() => settle(element), error => {
           if (!(error instanceof DOMException && error.name === "AbortError")) console.warn("Content reveal interrupted.", error)
@@ -55,7 +54,7 @@ export function PortfolioReveals() {
       }
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0 })
     for (const element of elements) {
-      if (!reduced.matches && element.getBoundingClientRect().top >= innerHeight * .94) {
+      if (!reduced.matches && element.getBoundingClientRect().top >= innerHeight) {
         element.dataset.pfPending = "true"
         observer.observe(element)
       }

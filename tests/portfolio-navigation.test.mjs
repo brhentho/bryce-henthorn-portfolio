@@ -40,7 +40,7 @@ function browser({ reduced = false, autoFinish = true, timeout = false } = {}) {
   }
   const tokens = {
     "--duration-route": "500ms", "--duration-normal-ui": "300ms", "--stagger-word": "32ms",
-    "--ease-in-out-sine": "cubic-bezier(0.37, 0, 0.63, 1)",
+    "--ease-travel": "cubic-bezier(0.37, 0, 0.63, 1)",
     "--ease-in-expo": "cubic-bezier(0.7, 0, 0.84, 0)",
   }
   install("document", {

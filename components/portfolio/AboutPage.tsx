@@ -36,9 +36,9 @@ export function AboutPage() {
       <header className="pf-about-hero" data-env="ink" data-env-start="1" data-env-end=".4">
         <div>
           <p className="fn-label">Bryce Henthorn / About</p>
-          <h1><RevealWords as="span" text="A systems thinker." /><br /><RevealWords as="span" text="A hands-on designer." delay={96} /></h1>
-          <p className="pf-about-role">Senior Product Designer, Windows AI at Microsoft.</p>
-          <Prose><p>I work where operating-system constraints, agent behavior and human expectations meet. I like unclear terrain, and turning it into something people can understand and use.</p></Prose>
+          <h1><RevealWords as="span" text="A systems thinker." /><br /><RevealWords as="span" text="A hands-on designer." offset={3} /></h1>
+          <p className="pf-about-role pf-arrive">Senior Product Designer, Windows AI at Microsoft.</p>
+          <Prose className="pf-arrive"><p>I work where operating-system constraints, agent behavior and human expectations meet. I like unclear terrain, and turning it into something people can understand and use.</p></Prose>
         </div>
         <EvidenceReveal><PortfolioMedia id="about-portrait" number="01" className="pf-portrait" /></EvidenceReveal>
       </header>

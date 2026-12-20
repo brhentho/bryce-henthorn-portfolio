@@ -235,7 +235,7 @@ export async function transitionPortfolioTo(navigate: () => void, destination: U
     if (!panel || reduced.matches) return
     const animation = panel.animate(
       [{ transform: `translateX(${from}%)` }, { transform: `translateX(${to}%)` }],
-      { duration: milliseconds("--duration-route"), easing: root.getPropertyValue("--ease-in-out-sine").trim(), fill: "forwards" },
+      { duration: milliseconds("--duration-route"), easing: root.getPropertyValue("--ease-travel").trim(), fill: "forwards" },
     )
     animations.push(animation)
     await animation.finished

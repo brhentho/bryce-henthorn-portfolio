@@ -6,7 +6,6 @@ import { PERSON } from "@/lib/explore/content"
 import { finalistHref, type Finalist, type HeroKind } from "@/lib/explore/finalists"
 import { ShinyLink } from "./ShinyLink"
 import { useHeroChoice } from "../Treatment"
-import { PortfolioAction } from "@/components/portfolio/PortfolioAction"
 
 export function useFinalHero(concept: Finalist): HeroKind {
   const hero = useHeroChoice()
@@ -47,8 +46,7 @@ export function Approach({ title = PERSON.thesis, publicMode = false }: { title?
     <ol>{PERSON.principles.map((p, index) => <li key={p.label} data-pf-reveal={publicMode ? "reading" : undefined}><span className="fn-label">0{index + 1}</span><h3>{p.label}</h3><p>{p.statement}</p></li>)}</ol>
   </Chapter>
 }
-export function CaseLink({ concept, hero, index, publicMode = false }: { concept: Finalist; hero: HeroKind; index: number; publicMode?: boolean }) {
-  const destinations = [publicMode ? "/agents-in-windows" : finalistHref(concept, true, hero), "/recall", "/teams-for-education"]
-  const Control = publicMode ? PortfolioAction : ShinyLink
-  return <Control href={destinations[index]}>{publicMode || index === 0 ? "Read the case study" : "Read published case"}</Control>
+export function CaseLink({ concept, hero, index }: { concept: Finalist; hero: HeroKind; index: number }) {
+  const destinations = [finalistHref(concept, true, hero), "/recall", "/teams-for-education"]
+  return <ShinyLink href={destinations[index]}>{index === 0 ? "Read the case study" : "Read published case"}</ShinyLink>
 }
