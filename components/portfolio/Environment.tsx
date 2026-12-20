@@ -76,6 +76,9 @@ export function Environment({ className, initial = "ink", children }: { classNam
       if (header) {
         header.style.setProperty("--environment-background", toHex(state.base))
         header.style.setProperty("--environment-foreground", toHex(ground.fg))
+        header.style.setProperty("--environment-glow", `rgb(${r} ${g} ${b} / ${(state.strength * ground.glowFactor).toFixed(3)})`)
+        header.style.setProperty("--environment-glow-x", `${state.x.toFixed(2)}%`)
+        header.style.setProperty("--environment-glow-y", `${state.y.toFixed(2)}%`)
         if (header.dataset.ground !== ground.ground) header.dataset.ground = ground.ground
         header.toggleAttribute("data-crossing", ground.crossing)
       }

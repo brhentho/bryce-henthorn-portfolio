@@ -6,7 +6,14 @@
    panel, so the header holds still while its ground changes along the wipe edge. Scrolled, the
    header keeps the page's ground: no tint, no rule, so it never reads as a card. */
 .portfolio.pf-frame { position: sticky; top: 0; z-index: 10; isolation: isolate; background: transparent; }
-.portfolio .pf-header { background: var(--surface-bg); }
+/* The header sits at the viewport top, so it repaints the fixed backdrop's glow in viewport
+   coordinates (a viewport-sized layer anchored at its own top-left) over the same base. Scrolled
+   content cuts cleanly under it with no band where the glow would otherwise stop. */
+.portfolio .pf-header {
+  background:
+    radial-gradient(ellipse 85% 75% at var(--environment-glow-x) var(--environment-glow-y), var(--environment-glow), transparent 70%) 0 0 / 100% 100vh no-repeat,
+    var(--surface-bg);
+}
 .portfolio.pf-frame-ink { position: fixed; inset: 0 0 auto; z-index: 10000; visibility: hidden; pointer-events: none; clip-path: inset(0 100% 0 0%); }
 html[data-route-style="portfolio"] .portfolio.pf-frame-ink { visibility: visible; }
 .portfolio .pf-header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem; max-width: 100%; }
