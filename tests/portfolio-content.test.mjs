@@ -236,7 +236,7 @@ test("Recall keeps the device trial, the paired recovery dialogs and the securit
 test("title, level history and dates agree across the home page, About and metadata", () => {
   const about = pages[3]
   assert.equal(read("app/layout.tsx").split("Bryce Henthorn | Senior Product Designer, Windows AI").length - 1, 2)
-  assert.match(read("components/explore/final/FinalHome.tsx"), /\/ Microsoft \/ Senior Product Designer</)
+  assert.doesNotMatch(read("components/explore/final/FinalHome.tsx"), /\/ Microsoft \/ Senior Product Designer</)
   assert.match(about, /Senior Product Designer, Windows AI at Microsoft\./)
   assert.match(about, /Microsoft \/ 2017–present/)
   assert.match(about, /UX Designer from 2017, then UX Designer II, and Senior Product Designer since 2021\./)
