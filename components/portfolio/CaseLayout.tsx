@@ -6,7 +6,8 @@ import { useActiveSection } from "../explore/useActiveSection"
 import { RevealWords } from "../explore/RevealWords"
 import { PortfolioShell } from "./PortfolioShell"
 import { SurfaceBookFrame } from "./SurfaceBookFrame"
-import type { ChapterLink, LedgerItem, PortfolioPage } from "./types"
+import { CASE_ROUTES } from "@/lib/portfolio/routes"
+import type { CasePage, ChapterLink, LedgerItem } from "./types"
 
 type HeroImage = { src: string; alt: string; width: number; height: number; caption: string; linkToOriginal?: boolean }
 const CASE_LABELS = {
@@ -14,18 +15,24 @@ const CASE_LABELS = {
   recall: "Windows Recall",
   teams: "Teams for Education",
   "copilot-actions": "Copilot Actions",
-} satisfies Record<Exclude<PortfolioPage, "about">, string>
+} satisfies Record<CasePage, string>
 
 export function CaseLayout({ page, title, deck, call, ledger, hero, chapters, children }: {
-  page: Exclude<PortfolioPage,"about">; title: string; deck: string; call: string;
+  page: CasePage; title: string; deck: string; call: string;
   ledger: readonly LedgerItem[]; hero: HeroImage; chapters: readonly ChapterLink[]; children: ReactNode
 }) {
   const ids = useMemo(() => chapters.map(chapter => chapter.id), [chapters])
   const active = useActiveSection(ids,.3)
   const image = <SurfaceBookFrame laptop><Image src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="80vw" priority /></SurfaceBookFrame>
+  // The document index: the project's place in the home page order and the years from its own ledger.
+  const entry = CASE_ROUTES.find(route => route.slug === page)
+  const years = ledger.find(item => item.label === "Years")?.value
   return <PortfolioShell page={page}>
     <main id="main">
       <header id="overview" className="fn-case-hero">
+        {entry && <p className="fn-label pf-case-index pf-arrive" style={{ "--pf-arrive-step": 0 } as CSSProperties}>
+          Work {entry.number} / {CASE_LABELS[page]}{years ? ` · ${years}` : ""}
+        </p>}
         <RevealWords as="h1" className="fn-case-title" text={title} />
         <p className="fn-intro pf-arrive">{deck}</p>
         <div className="fn-case-product-view"><figure className="fn-case-product pf-arrive" style={{ "--pf-arrive-step": 2 } as CSSProperties}>

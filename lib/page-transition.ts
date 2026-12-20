@@ -231,13 +231,22 @@ export async function transitionPortfolioTo(navigate: () => void, destination: U
   reduced.addEventListener("change", finishMotion)
   window.dispatchEvent(new CustomEvent("portfolio-navigation-status", { detail: "" }))
 
+  // The persistent header stays put. Its live face sits under the panel and is simply covered; an
+  // inert ink copy fixed above the panel is unclipped exactly where the panel is behind it, so the
+  // header's ground changes along the wipe's edge. Both span the viewport, so percentages match.
+  const headerClip = (offset: number) => `inset(0 ${100 - Math.min(100, 100 + offset)}% 0 ${Math.max(0, offset)}%)`
+
   async function wipe(from: number, to: number) {
     if (!panel || reduced.matches) return
-    const animation = panel.animate(
-      [{ transform: `translateX(${from}%)` }, { transform: `translateX(${to}%)` }],
-      { duration: milliseconds("--duration-route"), easing: root.getPropertyValue("--ease-travel").trim(), fill: "forwards" },
-    )
+    const timing: KeyframeAnimationOptions = {
+      duration: milliseconds("--duration-route"), easing: root.getPropertyValue("--ease-travel").trim(), fill: "forwards",
+    }
+    const animation = panel.animate([{ transform: `translateX(${from}%)` }, { transform: `translateX(${to}%)` }], timing)
     animations.push(animation)
+    const ink = document.querySelector<HTMLElement>("[data-pf-frame-ink]")
+    if (typeof ink?.animate === "function") {
+      animations.push(ink.animate([{ clipPath: headerClip(from) }, { clipPath: headerClip(to) }], timing))
+    }
     await animation.finished
   }
 

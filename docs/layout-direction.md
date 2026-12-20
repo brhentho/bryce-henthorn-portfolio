@@ -42,7 +42,7 @@ These build on the existing manual primitives in `components/manual/` (`SectionL
 Purpose: Open every case study identically. Anchors the document framing.
 Proportions: Full container width, bottom-aligned within the first viewport. Document index → oversized headline (`t-display-xl`) → lead (`t-body`, `max-w-[60ch]`) → framed `Fig 0.1` where present.
 Content: Stable route index, headline, lead paragraph, and hero schematic or media when the case study has one.
-Document-chrome contract: `TopBar` anchors the global index; `HeroIntro` supplies deterministic left-to-right word resolution; `Fig 0.1` retains corner registration marks.
+Document-chrome contract: the persistent public header (`PortfolioFrame`) anchors the global index and a mono `Work NN / Name · Years` line opens each case; `HeroIntro` supplies deterministic left-to-right word resolution; `Fig 0.1` retains corner registration marks.
 
 ### 2.2 Spec Sheet Block
 Purpose: ROLE / PLATFORM / TIMELINE / TEAM / FOCUS / STATUS, immediately under hero. Also reusable mid-page for principle catalogs (Trust principles, pipeline stages).
@@ -134,9 +134,14 @@ Do not mechanically apply one background ramp or one case-body template to every
 | Teams | Pandemic scale -> classroom chapter break -> research reframes brief -> alternatives -> prepare groups -> live orchestration -> shared continuity -> tested outcome and Class Home Page | Intro scale strip (2.9), class-wide avatar cover (2.10), curated research evidence strip (2.9), workflow finding/intent table (2.13), conceptual schematic and correctly placed recordings; impact uses an annotated split plate (2.4) followed by public-reaction evidence (2.6, floating exception: staggered, lightly overlapping original posts with attribution in each image and no separate caption or summary block, stacked without overlap on narrow screens); dark opening to warm-paper research/body |
 | About | Person -> concrete working examples -> concurrent experience -> concise philosophy -> contact | Portrait split, grouped working-example/ledger arrivals and shared neutral ink; no warm-brown override or product simulation |
 
-Public navigation uses a name-only wordmark and stationary mono index labels;
+Public navigation uses a name-only wordmark and stationary mono index labels
+(`00 Work`, `01 About`, with Contact as a mailto link beside the index);
 the current entry holds a 1px line and hovered or focused entries draw one left
-to right (see the controls and motion grammar in `CLAUDE.md`). Scroll reveals use
+to right (see the controls and motion grammar in `CLAUDE.md`). The header is
+mounted once outside the route content and stays in place while the page wipes
+underneath it, keeping the page's own ground when scrolled (no tint or rule).
+Case pages open with a mono `Work NN / Name · Years` index and close with a
+next-project plate plus "All work"; see "Navigation frame" in `CLAUDE.md`. Scroll reveals use
 the same left-to-right clip. Cross-page pointer navigation uses an editorial ink
 wipe; the existing headline resolve follows it. Keyboard/reduced-motion
 navigation remains direct, and local anchors do not trigger a page wipe.

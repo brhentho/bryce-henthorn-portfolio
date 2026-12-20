@@ -12,6 +12,9 @@ type Anchor = { el: HTMLElement; key: string; top: number; start: number; end: n
  * top crosses its band (`data-env-start` → `data-env-end`, viewport fractions). The result is a pure
  * function of scroll position, so hash jumps, Back/Forward and reverse scrolling resolve instantly.
  *
+ * The same ground is mirrored onto the persistent header (`[data-pf-frame-ground]` in PortfolioFrame),
+ * which lives outside the page so it survives route changes.
+ *
  * Diagnostics: the root carries `data-ground` (dark | light), `data-crossing` while text is in its
  * contrast-safe state, and `--environment-background` — the exact color painting `[data-environment]`.
  */
@@ -68,6 +71,14 @@ export function Environment({ className, initial = "ink", children }: { classNam
       root.style.setProperty("--environment-glow-y", `${state.y.toFixed(2)}%`)
       if (root.dataset.ground !== ground.ground) root.dataset.ground = ground.ground
       root.toggleAttribute("data-crossing", ground.crossing)
+      // The persistent header sits outside this environment; hand it the ground behind it.
+      const header = document.querySelector<HTMLElement>("[data-pf-frame-ground]")
+      if (header) {
+        header.style.setProperty("--environment-background", toHex(state.base))
+        header.style.setProperty("--environment-foreground", toHex(ground.fg))
+        if (header.dataset.ground !== ground.ground) header.dataset.ground = ground.ground
+        header.toggleAttribute("data-crossing", ground.crossing)
+      }
     }
 
     const measure = () => {

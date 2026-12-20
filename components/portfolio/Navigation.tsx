@@ -5,64 +5,80 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { PERSON } from "@/lib/explore/content"
 import { ContinuityListener } from "../explore/ContinuityLink"
 import { PortfolioLink } from "./PortfolioLink"
+import { CASE_ROUTES, isPortfolioFramePath } from "@/lib/portfolio/routes"
 
-export function PortfolioHeader({ route = "/" }: { route?: string }) {
+/**
+ * The header's visible content. It is drawn twice: once on the page's ground (the live controls,
+ * under the wipe panel) and once on ink (`inert`, above the panel), so the route wipe changes the
+ * header's ground along its own edge while the header itself never moves or remounts.
+ */
+function HeaderFace({ pathname, inert = false }: { pathname: string; inert?: boolean }) {
+  const project = CASE_ROUTES.find(route => route.href === pathname)
+  const current = pathname === "/about" ? "about" : pathname === "/" || pathname === "/copilot-actions" || project ? "work" : undefined
+  // From a case study, Work returns to that project on the home page instead of the first one.
+  const work = project ? `/#work-${project.slug}` : "/#work"
+  const Tag = inert ? "div" : "header"
+  return <Tag className="fn-nav pf-header" data-portfolio-route={inert ? undefined : pathname}>
+    <PortfolioLink className="fn-brand" href="/"><span className="pf-link-line">{PERSON.name}</span></PortfolioLink>
+    <div className="pf-header-controls">
+      <nav className="pf-index pf-navigation" aria-label={inert ? undefined : "Portfolio"}>
+        {([{ id: "work", href: work, label: "Work" }, { id: "about", href: "/about", label: "About" }] as const).map((item, index) =>
+          <PortfolioLink key={item.id} href={item.href} aria-current={current === item.id ? "page" : undefined}>
+            <span><span className="pf-index-number" aria-hidden="true">{String(index).padStart(2, "0")}</span>{item.label}</span>
+          </PortfolioLink>)}
+      </nav>
+      <a className="pf-contact" href={`mailto:${PERSON.email}`}><span className="pf-link-line">Contact</span></a>
+    </div>
+  </Tag>
+}
+
+/**
+ * The public navigation frame. It lives in the root layout, outside the pathname-keyed route
+ * content, so the header stays mounted and in place while pages wipe underneath it. The page's
+ * Environment mirrors its ground onto `[data-pf-frame-ground]`. The panel covers that live face;
+ * `lib/page-transition.ts` unclips the ink face over the panel in step with it. The header is the
+ * first thing in the page and sticks at the top, so the fixed ink face always sits exactly on it.
+ */
+export function PortfolioFrame() {
   const pathname = usePathname()
-  const header = useRef<HTMLElement>(null)
-  const [contact, setContact] = useState(false)
+  const frame = useRef<HTMLDivElement>(null)
   const [notice, setNotice] = useState("")
-  const current = contact ? "contact" : pathname === "/about" ? "about" : "work"
+  const visible = isPortfolioFramePath(pathname)
   useLayoutEffect(() => {
-    const element = header.current
-    const environment = element?.closest<HTMLElement>(".fn-environment")
-    if (!element || !environment) return
-    const measure = () => environment.style.setProperty("--pf-header-height", `${element.getBoundingClientRect().height}px`)
-    const scroll = () => element.toggleAttribute("data-scrolled", window.scrollY > 0)
-    const pointer = () => element.setAttribute("data-pointer-scroll", "")
-    const keyboard = () => element.removeAttribute("data-pointer-scroll")
-    const restore = () => { keyboard(); measure(); scroll() }
-    restore()
+    const element = frame.current
+    if (!element) return
+    const root = document.documentElement
+    const measure = () => root.style.setProperty("--pf-header-height", `${element.getBoundingClientRect().height}px`)
+    measure()
     const resize = new ResizeObserver(measure)
     resize.observe(element)
-    window.addEventListener("scroll", scroll, { passive: true })
-    window.addEventListener("pageshow", restore)
-    window.addEventListener("pointerdown", pointer, { passive: true })
-    window.addEventListener("wheel", pointer, { passive: true })
-    window.addEventListener("keydown", keyboard)
+    window.addEventListener("pageshow", measure)
     return () => {
       resize.disconnect()
-      environment.style.removeProperty("--pf-header-height")
-      window.removeEventListener("scroll", scroll)
-      window.removeEventListener("pageshow", restore)
-      window.removeEventListener("pointerdown", pointer)
-      window.removeEventListener("wheel", pointer)
-      window.removeEventListener("keydown", keyboard)
+      root.style.removeProperty("--pf-header-height")
+      window.removeEventListener("pageshow", measure)
     }
-  }, [])
+  }, [visible])
   useEffect(() => {
-    const footer = document.getElementById("contact")
-    const observer = new IntersectionObserver(([entry]) => setContact(entry.isIntersecting), { threshold: .2 })
-    if (footer) observer.observe(footer)
     const status = (event: Event) => {
       if (event instanceof CustomEvent && typeof event.detail === "string") setNotice(event.detail)
     }
     window.addEventListener("portfolio-navigation-status", status)
-    return () => { observer.disconnect(); window.removeEventListener("portfolio-navigation-status", status) }
+    return () => window.removeEventListener("portfolio-navigation-status", status)
   }, [])
+  if (!visible) return null
   return <>
-    <ContinuityListener />
-    <header ref={header} className="fn-nav pf-header" data-portfolio-route={route}>
-      <PortfolioLink className="fn-brand" href="/"><span className="pf-link-line">{PERSON.name}</span></PortfolioLink>
-      <nav className="pf-index pf-navigation" aria-label="Portfolio">
-        {([{ id: "work", href: "/#work", label: "Work" }, { id: "about", href: "/about", label: "About" },
-          { id: "contact", href: "#contact", label: "Contact" }] as const).map(item =>
-          <PortfolioLink key={item.id} href={item.href}
-            aria-current={current === item.id ? item.id === "contact" ? "location" : "page" : undefined}>
-            <span>{item.label}</span>
-          </PortfolioLink>)}
-      </nav>
-      {notice && <p className="pf-route-status" role="status">{notice}</p>}
-    </header>
+    <div ref={frame} className="portfolio xr fn pf-frame" data-pf-frame>
+      <ContinuityListener />
+      <a className="xp-skip" href="#main">Skip to content</a>
+      <div className="fn-environment fn-concept fn-synthesis" data-pf-frame-ground data-ground="dark">
+        <HeaderFace pathname={pathname} />
+        {notice && <p className="pf-route-status" role="status">{notice}</p>}
+      </div>
+    </div>
+    <div className="portfolio xr fn fn-environment fn-concept fn-synthesis pf-frame-ink" data-pf-frame-ink data-ground="dark" aria-hidden="true" inert>
+      <HeaderFace pathname={pathname} inert />
+    </div>
   </>
 }
 

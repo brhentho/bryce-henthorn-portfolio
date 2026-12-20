@@ -134,6 +134,28 @@ these; do not add a fourth or give one control its own effect.
   route panel and every control fill or line). Control responses run over `--duration-normal-ui`.
 - Reduced motion: controls change state without travel; arrivals are static.
 
+### Navigation frame (December 2026)
+
+- **One header, mounted once.** `PortfolioFrame` (`components/portfolio/Navigation.tsx`) renders the
+  skip link and header from `app/layout.tsx`, outside the pathname-keyed `RouteTransitionBoundary`,
+  on every route except `/explore/*` and `/experiments/*`. Pages (`PortfolioShell`, the public
+  `FinalHome`) no longer render a header or skip link of their own; do not add one back.
+- **The page wipes under it.** The live header is sticky on the page's ground, under the grain and
+  the wipe panel; an `inert` copy on ink is fixed above the panel, and `transitionPortfolioTo`
+  unclips it in step with the panel. The header stays put and only its ground changes along the
+  wipe edge. The page `Environment` mirrors its ground onto `[data-pf-frame-ground]`.
+  `--pf-header-height` is set on `<html>`. Keep the two copies' markup identical (`HeaderFace`).
+- **Scrolled header:** the page's own ground, with no tint and no rule. It must not read as a card.
+- **Index:** `00 Work`, `01 About` (numbers hidden from assistive tech and below 540px). From a case
+  page, Work returns to that project on the home page (`/#work-{slug}`). Contact is a `mailto:` text
+  link outside the index, in the label voice with no resting rule (like the wordmark).
+- **Case opening:** a mono document index above the title, `Work NN / Name · Years`. The number is
+  the project's position in `PORTFOLIO_PROJECTS`; the years come from the page's own ledger.
+- **Case close:** `NextCase` (in `Blocks`) is a compact plate with the next project's name, its home
+  page thesis and an Action, plus "All work" back to this project in the index. The last case leads
+  to About. Order and theses come from `lib/portfolio/routes.ts`; do not hard-code them per page.
+- **Not found:** `app/not-found.tsx` uses the same shell, with one Action back home.
+
 The shiny pill links, gooey navigation highlight, pointer image tilt, case-hero tilt-to-flat and
 layered vertical project entrances were replaced by this grammar on public routes. They remain
 only in the archived `/explore/*` routes; do not bring them back to public pages.
@@ -144,7 +166,7 @@ These were previously locked-in and are now gone. Do not reintroduce them:
 
 - **`§ NN / LABEL` section eyebrows.** `SectionLabel` renders the title alone; `number` and `label` survive as optional props purely to document document order at the call site.
 - **The rule under section headings.** `SectionLabel` no longer emits `<hr className="rule" />`.
-- **The `§ NN / TT` header counter.** `TopBar` is now the "index rail": crosshair + identifier on the left, with `00 WORK` and `01 ABOUT` as the two global sections on the right. Case studies remain children of Work. The active entry's number is the strip's only `--accent-trace` element. The `[data-section]` IntersectionObserver that fed the counter went with it.
+- **The `§ NN / TT` header counter** and the `[data-section]` IntersectionObserver that fed it. The manual `TopBar` that replaced it was dead code and is deleted; the public header is `PortfolioFrame` (see "Navigation frame" above). Case studies remain children of Work.
 - **The `NOW READING` chip.** `components/manual/NowReading.tsx` is deleted — it derived its label from the eyebrows. Retired alongside the earlier `RevisionHeader` + `ManualNav` + fixed `ProgressIndicator` triple.
 - **`CoverPlate`'s `§ NN / TT` pagination line.** The plate carries its title alone; `total` is now an unused optional prop.
 - **`SpecSheet` borders.** No frame, no per-row rules — rows separate on spacing alone. (The About page follows suit as of December 2026: its sections, Experience `<dl>` rows and prior-work block separate on spacing alone.)

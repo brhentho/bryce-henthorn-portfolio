@@ -2,13 +2,12 @@
 
 import type { ReactNode } from "react"
 import { Environment } from "./Environment"
-import { PortfolioHeader, PortfolioFooter } from "./Navigation"
+import { PortfolioFooter } from "./Navigation"
 import type { PortfolioPage } from "./types"
 
+/** A public page body: its own environment and footer. The header and skip link live in `PortfolioFrame`. */
 export function PortfolioShell({ page, children }: { page: PortfolioPage; children: ReactNode }) {
   return <Environment className={`fn-concept fn-synthesis pf-${page}`}>
-    <a className="xp-skip" href="#main">Skip to content</a>
-    <PortfolioHeader route={page === "agents" ? "/agents-in-windows" : page === "teams" ? "/teams-for-education" : `/${page}`} />
     {children}
     <PortfolioFooter />
   </Environment>

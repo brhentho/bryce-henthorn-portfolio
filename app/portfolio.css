@@ -1,16 +1,15 @@
 .portfolio { position: relative; z-index: 1; isolation: isolate; }
-.portfolio .pf-header { position: sticky; top: 0; z-index: 10; isolation: isolate; background: var(--surface-bg); }
-.portfolio .pf-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--xr-surface);
-  border-bottom: 1px solid var(--rule-hairline);
-  opacity: 0;
-}
-.portfolio .pf-header[data-scrolled]::before { opacity: 1; }
+/* Navigation frame. The header is rendered once in the root layout (PortfolioFrame), outside the
+   route content, so pages change underneath it. The live header sticks at the top on the page's own
+   ground (mirrored from the page Environment), under the site grain and the wipe panel. A second,
+   inert copy on ink is fixed over the panel; lib/page-transition.ts unclips it in step with the
+   panel, so the header holds still while its ground changes along the wipe edge. Scrolled, the
+   header keeps the page's ground: no tint, no rule, so it never reads as a card. */
+.portfolio.pf-frame { position: sticky; top: 0; z-index: 10; isolation: isolate; background: transparent; }
+.portfolio .pf-header { background: var(--surface-bg); }
+.portfolio.pf-frame-ink { position: fixed; inset: 0 0 auto; z-index: 10000; visibility: hidden; pointer-events: none; clip-path: inset(0 100% 0 0%); }
+html[data-route-style="portfolio"] .portfolio.pf-frame-ink { visibility: visible; }
+.portfolio .pf-header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem; max-width: 100%; }
 .portfolio .fn-environment :is([id], a, button, input, select, textarea, summary, [tabindex]) {
   scroll-margin-top: calc(var(--pf-header-height, 0px) + 1rem);
 }
@@ -142,7 +141,14 @@
 .portfolio .pf-experience > div { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; padding-block: 1.75rem; }
 .portfolio .pf-experience dd { display: grid; gap: .75rem; }
 .portfolio .pf-experience p { line-height: 1.65; }
-.portfolio .pf-next { display: flex; gap: 1rem; flex-wrap: wrap; padding-block: 2rem; }
+/* Next-case plate: the next project's name and thesis with its action, plus the way back to the index. */
+.portfolio .pf-next { display: grid; gap: .875rem; justify-items: start; max-width: 44rem; margin-top: var(--space-block); padding-block: 1.5rem 2rem; border-top: 1px solid var(--rule); }
+.portfolio .pf-next h3 { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: var(--leading-heading-2, 1.08); letter-spacing: var(--pf-tracking-heading); }
+.portfolio .pf-next-thesis { max-width: 38ch; line-height: 1.55; color: var(--text-body); }
+.portfolio .pf-next-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+.portfolio .pf-case-index { margin-bottom: 1.5rem; }
+.portfolio .pf-not-found { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: calc(100svh - var(--pf-header-height, 0px) - 10rem); padding: var(--fn-room) var(--fn-pad); }
+.portfolio .pf-not-found h1 { font-size: clamp(2.5rem, 6vw, 6rem); max-width: 16ch; }
 @media (min-width:851px) {
   .portfolio .fn-approach-heading { grid-template-columns: 27% minmax(0, 1fr); column-gap: 0; }
 }

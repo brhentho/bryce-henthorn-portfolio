@@ -106,6 +106,23 @@ body:has(.portfolio .fn-environment[data-crossing]) > .noise { opacity: 0; }
   color: var(--text-secondary);
 }
 .portfolio .pf-navigation > a { padding: .625rem 1rem; }
+.portfolio .pf-index-number { margin-right: .75em; }
+/* Contact leaves the site, so it sits outside the index: a text link in the label voice with no
+   resting rule (like the wordmark), drawing the same line on hover or focus. */
+.portfolio .pf-contact {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .625rem 1rem;
+  font: 400 .6875rem/1.55 var(--font-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+.portfolio .pf-contact:is(:hover, :focus-visible) { color: var(--text-primary); }
+.portfolio .pf-contact > .pf-link-line { padding-block: .375rem; font: inherit; letter-spacing: inherit; background-size: 0% 1px, 0% 1px; }
+.portfolio .pf-contact:is(:hover, :focus-visible) > .pf-link-line { background-size: 100% 1px, 0% 1px; }
 .portfolio .pf-number-rail a { width: 44px; min-width: 44px; min-height: 44px; justify-content: center; }
 .portfolio .pf-index a > span {
   padding-block: .375rem;
@@ -119,11 +136,10 @@ body:has(.portfolio .fn-environment[data-crossing]) > .noise { opacity: 0; }
 @media (max-width: 1100px) {
   .portfolio .pf-number-rail nav { gap: .25rem; }
 }
-.portfolio .pf-route-status { flex-basis: 100%; font-size: .875rem; line-height: 1.5; }
+.portfolio .pf-route-status { padding: 0 var(--fn-pad) 1rem; font-size: .875rem; line-height: 1.5; background: var(--surface-bg); }
 
 /* The skip link speaks in the action's voice. */
 .portfolio .xp-skip { font: 400 .6875rem/1.55 var(--font-mono); letter-spacing: .075em; text-transform: uppercase; }
-.portfolio .pf-header[data-pointer-scroll]::before { transition: opacity var(--duration-fast-ui) var(--ease-out-quad); }
 .portfolio .fn-project .fn-device { background: transparent; border: 0; overflow: visible; }
 .portfolio .fn-project .fn-device-view { overflow: visible; }
 .portfolio .pf-project-link { display: block; border-radius: var(--pf-media-radius); }
@@ -150,12 +166,12 @@ html[data-route-style="portfolio"] .portfolio :is(.pf-arrive, .pf-portrait) { an
 }
 @media (max-width: 540px) {
   .portfolio .fn-nav { gap: .5rem; }
-  .portfolio .pf-navigation > a { padding-inline: .75rem; }
+  .portfolio :is(.pf-navigation > a, .pf-contact) { padding-inline: .75rem; }
+  .portfolio .pf-index-number { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio :is(.pf-action, .pf-action-face, .pf-index a > span, .pf-link-line, .pf-youtube-play, .pf-recall-plane-outline),
   .portfolio .pf-recall-stage::before,
-  .portfolio :is(.pf-caption, .pf-prose, .pf-sources, .pf-media-error) a:not(.pf-action),
-  .portfolio .pf-header[data-pointer-scroll]::before { transition: none; }
+  .portfolio :is(.pf-caption, .pf-prose, .pf-sources, .pf-media-error) a:not(.pf-action) { transition: none; }
   .portfolio :is(.pf-arrive, .pf-portrait) { animation: none; }
 }

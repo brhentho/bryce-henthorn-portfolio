@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { CaseLayout } from "./CaseLayout"
-import { CaseSection, Prose, Action, Split } from "./Blocks"
+import { CaseSection, Prose, NextCase, Split } from "./Blocks"
 import { PortfolioMedia } from "./PortfolioMedia"
 
 const chapters = [
@@ -117,7 +117,7 @@ export function AgentsPage() {
       <ul className="pf-sources" aria-label="Microsoft sources">
         {sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}
       </ul>
-      <nav className="pf-next" aria-label="Next case"><Action href="/recall">Windows Recall</Action></nav>
+      <NextCase from="agents" />
     </CaseSection>
   </CaseLayout>
 }

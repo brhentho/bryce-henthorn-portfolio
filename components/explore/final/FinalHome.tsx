@@ -12,7 +12,7 @@ import { useReducedMotion } from "../useReducedMotion"
 import { useMediaQuery } from "../useMediaQuery"
 import { Environment } from "./Environment"
 import { Approach, CaseLink, Chapter, FinalFooter, FinalHeader, useFinalHero } from "./Shared"
-import { PortfolioHeader, PortfolioFooter } from "@/components/portfolio/Navigation"
+import { PortfolioFooter } from "@/components/portfolio/Navigation"
 import { HomeProject as PublicProject } from "@/components/portfolio/HomeProject"
 
 const TONES = ["cool", "plum", "warm"] as const
@@ -22,8 +22,9 @@ type HomeProject = ProjectData & { artifactStatus?: string }
 export function FinalHome({ concept, publicMode = false, projects = PROJECTS }: { concept: Finalist; publicMode?: boolean; projects?: readonly HomeProject[] }) {
   const hero = useFinalHero(concept)
   return <Environment className={`fn-concept fn-${concept}`}>
-    <a className="xp-skip" href="#work">Skip to selected work</a>
-    {publicMode ? <PortfolioHeader /> : <FinalHeader concept={concept} hero={hero} />}
+    {/* The public header and skip link live in PortfolioFrame (root layout), outside the wiped page. */}
+    {!publicMode && <a className="xp-skip" href="#work">Skip to selected work</a>}
+    {!publicMode && <FinalHeader concept={concept} hero={hero} />}
     <main id="main">
       <section className={`fn-home-hero fn-hero-${hero}`} aria-labelledby="fn-home-title">
         <Artwork key={hero} kind={hero} presentation="finalist" />

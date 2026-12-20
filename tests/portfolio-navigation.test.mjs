@@ -8,7 +8,7 @@ function browser({ reduced = false, autoFinish = true, timeout = false } = {}) {
     saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key))
     Object.defineProperty(globalThis, key, { value, configurable: true, writable: true })
   }
-  const events = new Map(), mediaEvents = new Map(), records = [], statuses = [], warnings = []
+  const events = new Map(), mediaEvents = new Map(), records = [], faces = [], statuses = [], warnings = []
   let mounted = "/", clock = 0
   const html = { dataset: {} }
   const target = () => ({
@@ -47,6 +47,12 @@ function browser({ reduced = false, autoFinish = true, timeout = false } = {}) {
     documentElement: html,
     querySelector(selector) {
       if (selector === ".route-transition") return panel
+      if (selector === "[data-pf-frame-ink]") return {
+        animate(keyframes, options) {
+          faces.push({ face: selector, keyframes, options })
+          return { playState: "finished", finished: Promise.resolve(), finish() {}, cancel() {} }
+        },
+      }
       if (selector.includes("data-portfolio-route")) return { dataset: { portfolioRoute: mounted } }
       return heading
     },
@@ -66,7 +72,7 @@ function browser({ reduced = false, autoFinish = true, timeout = false } = {}) {
   const originalWarn = console.warn
   console.warn = (...args) => warnings.push(args)
   return {
-    html, heading, section, records, statuses, warnings, media, mediaEvents, events,
+    html, heading, section, records, faces, statuses, warnings, media, mediaEvents, events,
     mount(route) { mounted = route; notifyRouteMounted(route) },
     restore() {
       console.warn = originalWarn
@@ -153,5 +159,26 @@ test("enabling reduced motion finishes a running cover and skips the uncover mov
     assert.equal(env.heading.focused, true)
     assert.equal(getTransitionState(), "idle")
     assert.deepEqual(env.html.dataset, {})
+  } finally { env.restore() }
+})
+
+test("the persistent header changes ground along the wipe edge instead of moving", async () => {
+  const env = browser()
+  try {
+    await transitionPortfolioTo(() => env.mount("/recall"), new URL("https://portfolio.test/recall"))
+    // The ink copy is unclipped left to right as the panel covers, then clipped away as it leaves.
+    assert.deepEqual(env.faces.map(record => record.keyframes.map(frame => frame.clipPath)), [
+      ["inset(0 100% 0 0%)", "inset(0 0% 0 0%)"],
+      ["inset(0 0% 0 0%)", "inset(0 0% 0 100%)"],
+    ])
+    assert.ok(env.faces.every(record => record.options.duration === 500 && record.options.easing === "cubic-bezier(0.37, 0, 0.63, 1)"))
+  } finally { env.restore() }
+})
+
+test("keyboard navigation leaves the header ink copy alone", async () => {
+  const env = browser()
+  try {
+    await transitionPortfolioTo(() => env.mount("/about"), new URL("https://portfolio.test/about"), false)
+    assert.equal(env.faces.length, 0)
   } finally { env.restore() }
 })

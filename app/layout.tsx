@@ -5,6 +5,7 @@ import {
   PageTransitionOverlay,
   RouteTransitionBoundary,
 } from "@/components/manual"
+import { PortfolioFrame } from "@/components/portfolio/Navigation"
 import "./globals.css"
 import "./recall/recall.css"
 
@@ -145,6 +146,8 @@ export default function RootLayout({
         />
         <div className="page-glow" aria-hidden="true" />
         <div className="noise" aria-hidden="true" />
+        {/* The public header stays mounted here while the pathname-keyed content below is replaced. */}
+        <PortfolioFrame />
         <RouteTransitionBoundary>{children}</RouteTransitionBoundary>
         <PageTransitionOverlay />
         <Analytics />

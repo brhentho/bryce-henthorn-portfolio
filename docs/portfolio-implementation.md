@@ -44,17 +44,19 @@ items. No fabricated research, metrics or completed-media claims fill those gaps
 
 - The public header is a name-only home link. Controls follow the December 2026
   grammar in `CLAUDE.md`: three types (text link, action, index), all square, whose
-  hover/focus response fills or draws left to right like the route wipe. Work/About/
-  Contact are index entries: stationary mono labels, a 1px line held by the current
-  entry and drawn on hover or focus. Actions are square hairline links with a mono
+  hover/focus response fills or draws left to right like the route wipe. Work and
+  About are numbered index entries (`00 Work`, `01 About`): stationary mono labels, a
+  1px line held by the current entry and drawn on hover or focus. Contact is a mailto
+  text link beside the index. Actions are square hairline links with a mono
   label and arrow; an ink fill wipes across and the label inverts along its edge.
-- Public navigation stays sticky at every scroll depth. An opaque environment
-  backing protects link contrast; the scrolled surface tint and divider fade over
-  the fast UI duration. Keyboard and reduced-motion scrolling settle directly.
-  Measured header height keeps anchors, focused controls and chapter rails clear
-  when navigation wraps. Archived headers retain their original behavior.
-- The public footer is a quiet name/location and plain email row. It retains the
-  Contact destination without a promotional heading or back-to-work button.
+- Public navigation stays sticky at every scroll depth and is mounted once in the
+  root layout (`PortfolioFrame`), so it stays in place while pages wipe underneath.
+  It keeps the page's own opaque ground at every scroll depth, which protects link
+  contrast; the earlier scrolled surface tint and divider are removed. Measured
+  header height keeps anchors, focused controls and chapter rails clear when
+  navigation wraps. Archived headers retain their original behavior.
+- The public footer is a quiet name/location and plain email row, without a
+  promotional heading or back-to-work button.
 - Public homepage summaries show date, title, subheader and case-study action,
   without numbered dates or proof labels. The redundant hero action is omitted;
   Work navigation and the skip link remain. The Approach heading aligns with its
