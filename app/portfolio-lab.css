@@ -1,0 +1,147 @@
+/* ── Lab ───────────────────────────────────────────────────────────────────────────────────
+   The home page's Lab chapter (components/portfolio/Lab.tsx): a wall of interaction studies in
+   three columns, one per Approach principle, then an index of builds. Studies open in one dialog
+   on the studio black. Controls are the site's three types: the tile and build rows are text links
+   (the name's line draws), everything pressable in the dialog is an Action. */
+.portfolio .pf-lab {
+  --lab-stage: #060607; /* LAB_STAGE: the black the loops were rendered on */
+  padding: var(--fn-room) var(--fn-pad);
+}
+.portfolio .pf-lab-heading { display: grid; grid-template-columns: .5fr 1.5fr; gap: 3rem; }
+.portfolio .pf-lab-heading h2 { max-width: 18ch; }
+.portfolio .pf-lab-heading .fn-intro { margin-top: 2rem; }
+
+.portfolio .pf-lab-wall-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: var(--space-section); padding-top: 1.25rem; border-top: 1px solid var(--rule);
+}
+.portfolio .pf-lab-wall-head h3 { font-family: var(--font-mono); font-size: .6875rem; font-weight: 400; }
+.portfolio .pf-lab-wall {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.5rem); margin-top: 2.5rem;
+}
+.portfolio .pf-lab-column { min-width: 0; }
+.portfolio .pf-lab-column-head h4 {
+  display: flex; align-items: baseline; gap: .875rem;
+  font: 500 clamp(1.375rem, 1.9vw, 1.75rem)/1.1 var(--font-display); letter-spacing: var(--pf-tracking-heading, -.03em);
+}
+.portfolio .pf-lab-column-head h4 .fn-label { letter-spacing: .075em; }
+.portfolio .pf-lab-column-head p { margin-top: .5rem; font-size: .9375rem; line-height: 1.5; color: var(--text-secondary); }
+.portfolio .pf-lab-column ol { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: clamp(2rem, 3vw, 2.75rem); }
+
+/* Tile: the loop has no response of its own; the name's line draws, as on every text link. */
+.portfolio .pf-lab-tile { display: grid; gap: .5rem; color: inherit; text-decoration: none; }
+.portfolio .pf-lab-frame {
+  position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden;
+  border-radius: var(--pf-media-radius); background: var(--lab-stage);
+  margin-bottom: .5rem;
+}
+.portfolio .pf-lab-frame::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--rule-hairline);
+}
+.portfolio .pf-lab-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portfolio .pf-lab-tile-name { font: 500 1.125rem/1.3 var(--font-display); letter-spacing: -.015em; justify-self: start; }
+.portfolio .pf-lab-tile-line { font-size: .875rem; line-height: 1.5; color: var(--text-secondary); max-width: 40ch; }
+.portfolio :is(.pf-lab-tile, .pf-lab-build):is(:hover, :focus-visible) .pf-link-line {
+  background-position: 0 100%, 0 100%; background-size: 100% 1px, 100% 1px;
+}
+.portfolio .pf-lab-tile:focus-visible { outline-offset: 6px; }
+
+/* Builds: an index of rows, separated by rules like the Approach list. */
+.portfolio .pf-lab-builds { margin-top: var(--space-room); }
+.portfolio .pf-lab-builds h3 { font-family: var(--font-mono); font-size: .6875rem; font-weight: 400; }
+.portfolio .pf-lab-builds ul { list-style: none; margin: 1.25rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.portfolio .pf-lab-builds li { border-top: 1px solid var(--rule); }
+.portfolio .pf-lab-build {
+  display: grid; grid-template-columns: 2.5rem minmax(8rem, .55fr) minmax(0, 1.5fr) 7.5rem 8.5rem;
+  gap: 1.5rem; align-items: baseline; padding: 1.5rem 0; color: inherit; text-decoration: none;
+}
+.portfolio .pf-lab-build-name { font: 500 clamp(1.25rem, 1.8vw, 1.625rem)/1.15 var(--font-display); letter-spacing: -.025em; justify-self: start; }
+.portfolio .pf-lab-build-line { line-height: 1.55; color: var(--text-body); max-width: 52ch; }
+.portfolio .pf-lab-build-to { color: var(--text-primary); text-align: right; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .portfolio .pf-lab-wall { grid-template-columns: 1fr; gap: var(--space-section); }
+  .portfolio .pf-lab-column ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 850px) {
+  .portfolio .pf-lab-heading { grid-template-columns: 1fr; gap: 1.25rem; }
+  .portfolio .pf-lab-build { grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem 1rem; }
+  .portfolio .pf-lab-build > :nth-child(n + 3) { grid-column: 2; }
+  .portfolio .pf-lab-build-to { text-align: left; }
+}
+@media (max-width: 640px) {
+  .portfolio .pf-lab-wall-head { flex-wrap: wrap; }
+  .portfolio .pf-lab-column ol { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ── Study dialog ── */
+html:has(.pf-lab-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.portfolio .pf-lab-dialog {
+  /* Its own ground: the studio black, whatever tone the page is passing through. */
+  --surface-bg: var(--fn-black); --surface-fg: var(--fn-white); --surface-accent: var(--fn-accent-dark);
+  --text-primary: var(--fn-white);
+  --text-body: color-mix(in srgb, var(--fn-white) 90%, var(--fn-black));
+  --text-secondary: color-mix(in srgb, var(--fn-white) 76%, var(--fn-black));
+  --text-tertiary: color-mix(in srgb, var(--fn-white) 67%, var(--fn-black));
+  --rule: color-mix(in srgb, var(--fn-white) 25%, transparent);
+  --rule-hairline: color-mix(in srgb, var(--fn-white) 14%, transparent);
+  --rule-strong: color-mix(in srgb, var(--fn-white) 50%, transparent);
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: clamp(.75rem, 2vw, 1.5rem) var(--fn-pad) clamp(1rem, 3vw, 2.5rem);
+  border: 0; color: var(--text-primary); background: transparent;
+  overflow: hidden auto; overscroll-behavior: contain;
+}
+/* The dialog's ground is its own layer so it can wipe in and out while the loop travels above it. */
+.portfolio .pf-lab-scrim { position: fixed; inset: 0; z-index: 0; background: var(--lab-stage); pointer-events: none; }
+.portfolio .pf-lab-dialog > :not(.pf-lab-scrim) { position: relative; z-index: 1; }
+.portfolio .pf-lab-dialog::backdrop { background: transparent; }
+.portfolio .pf-lab-dialog[open] {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(1rem, 2.5vw, 2rem);
+}
+.portfolio .pf-lab-dialog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.portfolio .pf-lab-dialog-bar .fn-label { display: flex; gap: 1.25rem; color: var(--text-primary); }
+.portfolio .pf-lab-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.portfolio .pf-lab-dialog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.portfolio .pf-lab-dialog .pf-action { border: 0; cursor: pointer; }
+.portfolio .pf-lab-dialog .pf-action-arrow { margin-left: 1rem; }
+
+.portfolio .pf-lab-stage {
+  justify-self: center; align-self: center; height: 100%; max-height: 100%;
+  max-width: min(100%, 1280px); aspect-ratio: 16 / 9; min-height: 0;
+  border-radius: var(--pf-media-radius); overflow: hidden; background: var(--lab-stage);
+  box-shadow: inset 0 0 0 1px var(--rule-hairline);
+  transform-origin: 50% 50%;
+}
+.portfolio .pf-lab-stage video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portfolio .pf-lab-notes {
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.5rem 3rem;
+  width: min(100%, 1280px); justify-self: center;
+}
+.portfolio .pf-lab-notes h2 { margin-top: .625rem; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.04; outline: none; }
+.portfolio .pf-lab-line { margin-top: .75rem; font-size: 1.0625rem; line-height: 1.5; color: var(--text-body); max-width: 38ch; }
+.portfolio .pf-lab-idea { font-size: 1rem; line-height: 1.6; color: var(--text-body); max-width: 60ch; }
+.portfolio .pf-lab-notes-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; }
+.portfolio .pf-lab-meta { margin-left: auto; }
+.portfolio .pf-lab-notice { min-height: 1.5em; margin-top: .75rem; font: 400 .6875rem/1.55 var(--font-mono); letter-spacing: .075em; text-transform: uppercase; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Enlarged: the loop takes the screen; the notes step aside until it is reduced again. */
+.portfolio .pf-lab-dialog[data-enlarged] { grid-template-rows: auto minmax(0, 1fr); padding-inline: clamp(.75rem, 2vw, 1.5rem); }
+.portfolio .pf-lab-dialog[data-enlarged] .pf-lab-stage { max-width: 100%; border-radius: 0; box-shadow: none; }
+.portfolio .pf-lab-dialog[data-enlarged] .pf-lab-notes { display: none; }
+
+@media (max-width: 850px) {
+  .portfolio .pf-lab-dialog[open]:not([data-enlarged]) { grid-template-rows: auto auto auto; align-content: start; }
+  .portfolio .pf-lab-dialog:not([data-enlarged]) .pf-lab-stage { width: 100%; height: auto; }
+  .portfolio .pf-lab-notes { grid-template-columns: 1fr; }
+  .portfolio .pf-lab-meta { margin-left: 0; width: 100%; }
+}
+@media (max-width: 640px) {
+  /* Glyph-only actions on a phone; the label stays for assistive tech. */
+  .portfolio .pf-lab-dialog-actions .pf-action-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .portfolio .pf-lab-dialog-actions .pf-action-arrow { margin-left: 0; }
+  .portfolio .pf-lab-dialog-actions .pf-action-face { min-width: 2.75rem; text-align: center; }
+}

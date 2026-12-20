@@ -146,7 +146,7 @@ these; do not add a fourth or give one control its own effect.
   wipe edge. The page `Environment` mirrors its ground onto `[data-pf-frame-ground]`.
   `--pf-header-height` is set on `<html>`. Keep the two copies' markup identical (`HeaderFace`).
 - **Scrolled header:** the page's own ground, with no tint and no rule. It must not read as a card.
-- **Index:** `00 Work`, `01 About` (numbers hidden from assistive tech and below 540px). From a case
+- **Index:** `00 Work`, `01 Lab`, `02 About` (numbers hidden from assistive tech and below 540px). Lab is `/#lab` on the home page. From a case
   page, Work returns to that project on the home page (`/#work-{slug}`). Contact is a `mailto:` text
   link outside the index, in the label voice with no resting rule (like the wordmark).
 - **Case opening:** a mono document index above the title, `Work NN / Name · Years`. The number is
@@ -155,6 +155,25 @@ these; do not add a fourth or give one control its own effect.
   page thesis and an Action, plus "All work" back to this project in the index. The last case leads
   to About. Order and theses come from `lib/portfolio/routes.ts`; do not hard-code them per page.
 - **Not found:** `app/not-found.tsx` uses the same shell, with one Action back home.
+
+### Lab (December 2026)
+
+- **Where:** a chapter on the home page between Work and The approach (`components/portfolio/Lab.tsx`,
+  data in `lib/portfolio/lab.ts`, styles in `app/portfolio-lab.css`). Tone `ink`. Case studies stay
+  real pages; Lab pieces are not pages.
+- **Studies wall:** three columns, one per Approach principle (State, Control, Trust), three studies
+  each. Tiles are 3:2 crops of 16:9 loops on the studio black `#060607`; the 720p loop plays muted
+  while mostly on screen (`createVideoPlayback`, with `setHeld` for the Lab's Pause loops and for an
+  open dialog). The tile has no hover effect of its own; the name's text-link line draws.
+- **Dialog:** one native `<dialog>` for every study. Each study has its own link, `/#lab-<slug>`
+  (the tile's id), pushed on open so Back closes it; Previous/Next replace it. Opening wipes the
+  scrim in on `--ease-travel` while the loop travels from its tile to the stage; notes resolve left
+  to right. Closing carries the scrim out to the right. Enlarge moves the stage to fill the screen.
+  Reduced motion: no travel, and loops start paused on their posters.
+- **What may be shown:** only card-on-black loops. Loops in Windows window chrome stay off until
+  Bryce clears each one, and never a loop with sample figures that read as real results
+  (live-number-ticker). Lab copy is first person ("I"); case studies keep "we".
+- **Builds:** an index of rows under the wall. Every build links to something public that runs or reads.
 
 ### Sharing previews and metadata (December 2026)
 

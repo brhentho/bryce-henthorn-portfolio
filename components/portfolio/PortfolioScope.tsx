@@ -7,6 +7,7 @@ import "../../app/portfolio-foundation.css"
 import "../../app/portfolio.css"
 import "../../app/portfolio-pages.css"
 import "../../app/portfolio-interactions.css"
+import "../../app/portfolio-lab.css"
 
 const NO_SCRIPT = `<style>
 .portfolio :is([data-project-art], [data-project-art] .fn-device, [data-project-art] .fn-device-image, [data-project-art] figcaption,

@@ -21,8 +21,9 @@ export function createVideoPlayback(video: HTMLVideoElement, options: PlaybackOp
   let generation = 0
   let pending: number | null = null
   let disposed = false
+  let held = false
 
-  const offscreen = () => ratio < VIDEO_STOP_RATIO || !pageVisible
+  const offscreen = () => ratio < VIDEO_STOP_RATIO || !pageVisible || held
   const preferencesPreventAuto = () => preferences.reducedMotion || preferences.saveData
 
   function pause() {
@@ -93,6 +94,8 @@ export function createVideoPlayback(video: HTMLVideoElement, options: PlaybackOp
     },
     setPageVisible(visible: boolean) { pageVisible = visible; sync() },
     setPreferences(next: Preferences) { preferences = next; sync() },
+    /** Holds automatic playback (a page-level pause, or a dialog over the video) without counting as the reader's own pause. */
+    setHeld(next: boolean) { held = next; sync() },
     dispose() {
       disposed = true
       pause()

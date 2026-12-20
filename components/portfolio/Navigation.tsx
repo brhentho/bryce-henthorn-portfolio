@@ -22,7 +22,7 @@ function HeaderFace({ pathname, inert = false }: { pathname: string; inert?: boo
     <PortfolioLink className="fn-brand" href="/"><span className="pf-link-line">{PERSON.name}</span></PortfolioLink>
     <div className="pf-header-controls">
       <nav className="pf-index pf-navigation" aria-label={inert ? undefined : "Portfolio"}>
-        {([{ id: "work", href: work, label: "Work" }, { id: "about", href: "/about", label: "About" }] as const).map((item, index) =>
+        {([{ id: "work", href: work, label: "Work" }, { id: "lab", href: "/#lab", label: "Lab" }, { id: "about", href: "/about", label: "About" }] as const).map((item, index) =>
           <PortfolioLink key={item.id} href={item.href} aria-current={current === item.id ? "page" : undefined}>
             <span><span className="pf-index-number" aria-hidden="true">{String(index).padStart(2, "0")}</span>{item.label}</span>
           </PortfolioLink>)}

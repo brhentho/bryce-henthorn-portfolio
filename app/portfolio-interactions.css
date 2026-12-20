@@ -164,10 +164,15 @@ html[data-route-style="portfolio"] .portfolio :is(.pf-arrive, .pf-portrait) { an
 @media (prefers-reduced-motion: no-preference) {
   .portfolio [data-pf-pending] { opacity: .35; clip-path: var(--reveal-clip-hidden); }
 }
+/* With three index entries (Work, Lab, About) plus Contact, the header holds one line on phones
+   from 375px: tighter label padding, and a slightly smaller wordmark below 400px. */
 @media (max-width: 540px) {
   .portfolio .fn-nav { gap: .5rem; }
-  .portfolio :is(.pf-navigation > a, .pf-contact) { padding-inline: .75rem; }
+  .portfolio :is(.pf-navigation > a, .pf-contact) { padding-inline: .5rem; }
   .portfolio .pf-index-number { display: none; }
+}
+@media (max-width: 400px) {
+  .portfolio .fn-brand { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio :is(.pf-action, .pf-action-face, .pf-index a > span, .pf-link-line, .pf-youtube-play, .pf-recall-plane-outline),

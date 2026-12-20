@@ -14,6 +14,7 @@ import { Environment } from "./Environment"
 import { Approach, CaseLink, Chapter, FinalFooter, FinalHeader, useFinalHero } from "./Shared"
 import { PortfolioFooter } from "@/components/portfolio/Navigation"
 import { HomeProject as PublicProject } from "@/components/portfolio/HomeProject"
+import { Lab } from "@/components/portfolio/Lab"
 
 const TONES = ["cool", "plum", "warm"] as const
 
@@ -40,6 +41,7 @@ export function FinalHome({ concept, publicMode = false, projects = PROJECTS }: 
           ? <PublicProject key={project.slug} index={index} project={project} />
           : <Project key={project.slug} concept={concept} hero={hero} index={index} project={project} />)}
       </div>
+      {publicMode && <Lab />}
       <Approach title={publicMode ? "How I make complexity usable" : undefined} publicMode={publicMode} />
     </main>
     {publicMode ? <PortfolioFooter /> : <FinalFooter />}
