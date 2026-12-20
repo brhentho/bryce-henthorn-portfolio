@@ -30,6 +30,12 @@
   mask-image: linear-gradient(180deg, transparent, black 25%);
 }
 .portfolio .fn-home-copy > .fn-label { color: var(--text-primary); }
+/* The headline is sized in ch, so it sets its own measure. The inherited 72rem cap on the
+   copy column was narrower than 16ch once the type passed ~123px (windows about 1540px wide
+   and 1025px tall or larger), which pushed the headline to a fourth line. 17ch leaves slack
+   for a three-line break; the intro keeps its own 43ch measure. */
+.portfolio .fn-home-copy { max-width: none; }
+.portfolio .fn-synthesis .fn-home-title { max-width: 17ch; }
 .portfolio .fn-case-title { max-width: 19ch; }
 .portfolio .pf-section > * + * { margin-top: 1.75rem; }
 .portfolio .pf-section > .fn-label + h2 { margin-top: .875rem; }
