@@ -212,7 +212,7 @@ test("Agents outcome states what shipped and links Microsoft's sources", () => {
   const impact = sectionsOf(agents).find(section => section[1] === "impact")[0]
   assert.match(agents, /\{ label: "Role", value: "Design lead" \}/)
   assert.match(agents, /\{ label: "Platform", value: "Windows 11" \}/)
-  assert.match(impact, /title="What shipped\."/)
+  assert.match(impact, /title="The five states shipped on the Windows taskbar\."/)
   assert.match(impact, /Windows\.UI\.Shell\.Tasks/)
   for (const href of ["learn.microsoft.com/en-us/uwp/api/windows.ui.shell.tasks", "blogs.windows.com/windows-insider/2025/12/19/", "release-notes#july-01-2026"]) {
     assert.ok(agents.includes(href), `Missing source link ${href}`)
@@ -423,4 +423,27 @@ test("floating compositions keep their cutout treatment and keynote dimensions m
   assert.equal(png.toString("ascii", 1, 4), "PNG")
   assert.equal(media.width, png.readUInt32BE(16))
   assert.equal(media.height, png.readUInt32BE(20))
+})
+
+test("case studies share one ledger, one heading style and the team voice", () => {
+  const cases = pages.slice(0, 3)
+  const outcomes = []
+  for (const source of cases) {
+    const ledger = source.slice(source.indexOf("ledger={["), source.indexOf("hero={{"))
+    assert.deepEqual([...ledger.matchAll(/label: "([^"]+)"/g)].map(match => match[1]), ["Role", "Team", "Platform", "Years", "Status"])
+    // Team decisions are credited with "we"; the page index label reads the years from this ledger.
+    assert.doesNotMatch(source, /I explored|I’m proudest|I was design lead/)
+    const titles = [...source.matchAll(/eyebrow="(Decision \d|Outcome)" title="([^"]+)"/g)]
+    assert.equal(titles.length, 4)
+    for (const [, eyebrow, title] of titles) {
+      // Plain declarative statements: a subject and a verb, not a fragment, a command or "What ...".
+      assert.match(title, /^(?!What |Solve )[A-Z][^.]+ (lives|describe|reports|says|stays|is|get|sees|shipped|carried)\b[^.]*\.$/, `${eyebrow}: ${title}`)
+      if (eyebrow === "Outcome") outcomes.push(title)
+    }
+  }
+  assert.equal(new Set(outcomes).size, 3, "Each outcome heading is its own statement")
+  const recall = cases[1]
+  assert.equal(recall.split("released it in April 2025").length - 1, 1, "Recall states its dates once")
+  assert.doesNotMatch(recall, /connected snapshot recovery/)
+  assert.match(recall, /carried into the semantic search behind File Explorer and Windows Search/)
 })

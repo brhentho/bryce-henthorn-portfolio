@@ -5,10 +5,10 @@ import { TeamsClassroomCover } from "./TeamsClassroomIllustrations"
 
 const chapters = [
   { id: "context", label: "Overview" },
-  { id: "research", label: "Decision 1: Solve for participation, not retention" },
-  { id: "solution", label: "Decision 2: Persistent tables, not a drawn classroom" },
+  { id: "research", label: "Decision 1: The problem is participation, not retention" },
+  { id: "solution", label: "Decision 2: Groups get persistent tables" },
   { id: "teacher-control", label: "Decision 3: The whole class from one panel" },
-  { id: "impact", label: "Outcome: What carried forward" },
+  { id: "impact", label: "Outcome: The research carried into Class Home Page" },
 ] as const
 
 export function TeamsPage() {
@@ -38,7 +38,7 @@ export function TeamsPage() {
       <TeamsClassroomCover />
     </CaseSection>
 
-    <CaseSection id="research" eyebrow="Decision 1" title="Solve for participation, not retention." tone="paper-warm">
+    <CaseSection id="research" eyebrow="Decision 1" title="The problem to solve is participation, not retention." tone="paper-warm">
       <Prose>
         <p>The brief asked how to keep people on Teams. The research said the better question was what they were missing. Teachers were juggling attendance, chat, breakout rooms and technical problems while trying to teach. Students told us speaking to the whole class was uncomfortable, and that they missed talking with their peers. Small groups made speaking up easier, so we rebuilt the brief around them.</p>
       </Prose>
@@ -64,7 +64,7 @@ export function TeamsPage() {
       <Prose><p>We needed to keep collaboration inside the class’s existing workflow while making the group itself recognizable. That pointed toward a place people could return to, not a new set of meeting controls.</p></Prose>
     </CaseSection>
 
-    <CaseSection id="solution" eyebrow="Decision 2" title="Persistent tables, not a drawn classroom.">
+    <CaseSection id="solution" eyebrow="Decision 2" title="Groups get persistent tables, not a drawn classroom.">
       <Prose>
         <p>We considered three ways to give a class a sense of place. A literal classroom map, with avatars at drawn tables, felt gimmicky inside Teams. Renamed breakout channels were simple, but too abstract to feel like a group. We chose persistent virtual tables: stable seats and a group identity that carry notes, materials and instructions from one class to the next.</p>
       </Prose>
@@ -89,7 +89,7 @@ export function TeamsPage() {
       <PortfolioMedia id="teams-classroom" />
     </CaseSection>
 
-    <CaseSection id="impact" eyebrow="Outcome" title="What carried forward.">
+    <CaseSection id="impact" eyebrow="Outcome" title="The research carried forward into Class Home Page.">
       <Split className="pf-teams-impact">
         <Prose>
           <p>Concept testing suggested that stable groups and a smaller audience helped students speak up. Teachers could move between groups and notice students who needed support, without losing their view of the class. The full virtual-tables experience did not ship as designed. But the research informed Class Home Page: a persistent starting point for class resources, assignments and schedules.</p>

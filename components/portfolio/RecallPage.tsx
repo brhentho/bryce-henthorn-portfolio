@@ -8,9 +8,9 @@ const SECURITY_POST = "https://blogs.windows.com/windowsexperience/2024/09/27/up
 const chapters = [
   { id: "context", label: "Overview" },
   { id: "transparency", label: "Decision 1: Every result says why it matched" },
-  { id: "performance", label: "Decision 2: Fast search over generated answers" },
+  { id: "performance", label: "Decision 2: Search stays fast, with no generated answers" },
   { id: "trust", label: "Decision 3: Removing a moment is separate from capture" },
-  { id: "impact", label: "Outcome: What shipped" },
+  { id: "impact", label: "Outcome: Recall shipped, and its search work carried on" },
 ] as const
 
 export function RecallPage() {
@@ -18,12 +18,13 @@ export function RecallPage() {
     page="recall"
     title="Finding remembered moments, not exact filenames."
     deck="A chart, a conversation, a half-remembered page. Recall’s search experience had to work with fragments and make its matches understandable."
-    call="We separated text and visual matches, kept source context visible, and connected snapshot recovery to capture controls."
+    call="We separated text and visual matches, kept source context visible, and kept removing a snapshot separate from capture controls."
     ledger={[
       { label: "Role", value: "Design lead" },
       { label: "Team", value: "Design, research & ML engineering" },
       { label: "Platform", value: "Windows 11" },
       { label: "Years", value: "2023–2025" },
+      { label: "Status", value: "Released April 2025" },
     ]}
     hero={{
       src: "/images/recall/hero-text-matches.png", width: 2000, height: 1165,
@@ -34,7 +35,7 @@ export function RecallPage() {
   >
     <CaseSection id="context" eyebrow="Overview" title="Memory starts with fragments." tone="ink">
       <Prose>
-        <p>People remember moments, not file names. They remember a red barn in a photo or a chart from a meeting, not the folder they saved it in. Recall lets you search what you’ve seen on your PC by describing it. I led the search experience: how a query becomes results, how each result shows why it matched, and how people remove what they don’t want kept. Microsoft announced Recall with Copilot+ PCs in May 2024 and released it in April 2025.</p>
+        <p>People remember moments, not file names. They remember a red barn in a photo or a chart from a meeting, not the folder they saved it in. Recall lets you search what you’ve seen on your PC by describing it. I led the search experience: how a query becomes results, how each result shows why it matched, and how people remove what they don’t want kept.</p>
       </Prose>
       <PortfolioMedia id="recall-copilot-plus-pcs" />
     </CaseSection>
@@ -46,7 +47,7 @@ export function RecallPage() {
       <RecallProvenance />
     </CaseSection>
 
-    <CaseSection id="performance" eyebrow="Decision 2" title="Fast search over generated answers.">
+    <CaseSection id="performance" eyebrow="Decision 2" title="Search stays fast, with no generated answers.">
       <Prose>
         <p>We explored having Recall answer questions with a generated summary, and we cut it. It was slow, and it put a model’s guess between people and the thing they actually saw. Search that refines as you type was the better promise.</p>
       </Prose>
@@ -64,9 +65,9 @@ export function RecallPage() {
       <p className="pf-caption">Delete the moment, then decide what Recall captures next. Two decisions, kept separate on purpose.</p>
     </CaseSection>
 
-    <CaseSection id="impact" eyebrow="Outcome" title="What shipped." className="pf-recall-impact">
+    <CaseSection id="impact" eyebrow="Outcome" title="Recall shipped, and its search work carried on in Windows." className="pf-recall-impact">
       <Prose>
-        <p>Microsoft announced Recall in May 2024 and released it in April 2025. The semantic search work carried into the semantic search behind File Explorer and Windows Search.</p>
+        <p>Microsoft announced Recall with Copilot+ PCs in May 2024 and released it in April 2025. The semantic search work carried into the semantic search behind File Explorer and Windows Search.</p>
       </Prose>
       <NextCase from="recall" />
     </CaseSection>
