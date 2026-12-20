@@ -1,10 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useMemo, useRef, type ReactNode } from "react"
-import { motion, useTransform } from "framer-motion"
-import { useReducedMotion } from "../explore/useReducedMotion"
-import { useSectionProgress } from "../explore/useSectionProgress"
+import { useMemo, type CSSProperties, type ReactNode } from "react"
 import { useActiveSection } from "../explore/useActiveSection"
 import { RevealWords } from "../explore/RevealWords"
 import { PortfolioShell } from "./PortfolioShell"
@@ -23,26 +20,20 @@ export function CaseLayout({ page, title, deck, call, ledger, hero, chapters, ch
   page: Exclude<PortfolioPage,"about">; title: string; deck: string; call: string;
   ledger: readonly LedgerItem[]; hero: HeroImage; chapters: readonly ChapterLink[]; children: ReactNode
 }) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const progress = useSectionProgress(ref, ["start start","end .25"])
-  const tilt = useTransform(progress,[0,.65],[28,0])
-  const y = useTransform(progress,[0,.65],[0,-60])
-  const scale = useTransform(progress,[0,.65],[.92,1])
   const ids = useMemo(() => chapters.map(chapter => chapter.id), [chapters])
   const active = useActiveSection(ids,.3)
   const image = <SurfaceBookFrame laptop><Image src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="80vw" priority /></SurfaceBookFrame>
   return <PortfolioShell page={page}>
     <main id="main">
-      <header ref={ref} id="overview" className="fn-case-hero">
+      <header id="overview" className="fn-case-hero">
         <RevealWords as="h1" className="fn-case-title" text={title} />
-        <p className="fn-intro">{deck}</p>
-        <div className="fn-case-product-view"><motion.figure className="fn-case-product pf-motion" style={reduce ? {rotateX:0,y:0,scale:1} : {rotateX:tilt,y,scale}}>
+        <p className="fn-intro pf-arrive">{deck}</p>
+        <div className="fn-case-product-view"><figure className="fn-case-product pf-arrive" style={{ "--pf-arrive-step": 2 } as CSSProperties}>
           {hero.linkToOriginal
             ? <a className="pf-hero-image-link" href={hero.src} target="_blank" rel="noreferrer" aria-label={`Open ${CASE_LABELS[page]} image at full size (new tab)`}>{image}</a>
             : image}
-        </motion.figure></div>
-        <div className="fn-case-intro"><p>{call}</p><dl className="xr-ledger">{ledger.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></div>
+        </figure></div>
+        <div className="fn-case-intro" data-pf-reveal="reading"><p>{call}</p><dl className="xr-ledger">{ledger.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></div>
       </header>
       <div className="fn-reading-grid">
         <aside className="fn-rail pf-number-rail"><nav className="pf-index" aria-label="Case progress">{chapters.map((chapter,index)=>{
