@@ -50,6 +50,10 @@
 }
 .portfolio .pf-lab-tile:focus-visible { outline-offset: 6px; }
 
+.portfolio .pf-lab-wall-head .pf-lab-count { margin-left: .75rem; color: var(--text-tertiary); }
+.portfolio .pf-lab-column li[hidden] { display: none; }
+.portfolio .pf-lab-more { display: flex; justify-content: center; margin-top: var(--space-section); }
+
 /* Builds: an index of rows, separated by rules like the Approach list. */
 .portfolio .pf-lab-builds { margin-top: var(--space-room); }
 .portfolio .pf-lab-builds h3 { font-family: var(--font-mono); font-size: .6875rem; font-weight: 400; }

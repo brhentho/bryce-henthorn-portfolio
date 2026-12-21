@@ -161,18 +161,21 @@ these; do not add a fourth or give one control its own effect.
 - **Where:** a chapter on the home page between Work and The approach (`components/portfolio/Lab.tsx`,
   data in `lib/portfolio/lab.ts`, styles in `app/portfolio-lab.css`). Tone `ink`. Case studies stay
   real pages; Lab pieces are not pages.
-- **Studies wall:** three columns, one per Approach principle (State, Control, Trust), three studies
-  each. Tiles are 3:2 crops of 16:9 loops on the studio black `#060607`; the 720p loop plays muted
-  while mostly on screen (`createVideoPlayback`, with `setHeld` for the Lab's Pause loops and for an
-  open dialog). The tile has no hover effect of its own; the name's text-link line draws.
+- **Studies wall:** three columns, one per Approach principle (State, Control, Trust), eight studies
+  each; the first four of each column show, and "Show all" adds the rest in place. Order in
+  `LAB_STUDIES` is wall order, so the dialog's Previous and Next walk the wall. Tiles are 3:2 crops
+  of 16:9 loops; the 720p loop plays muted while mostly on screen (`createVideoPlayback`, with
+  `setHeld` for the Lab's Pause loops and for an open dialog). The tile has no hover effect of its
+  own; the name's text-link line draws.
 - **Dialog:** one native `<dialog>` for every study. Each study has its own link, `/#lab-<slug>`
-  (the tile's id), pushed on open so Back closes it; Previous/Next replace it. Opening wipes the
-  scrim in on `--ease-travel` while the loop travels from its tile to the stage; notes resolve left
-  to right. Closing carries the scrim out to the right. Enlarge moves the stage to fill the screen.
-  Reduced motion: no travel, and loops start paused on their posters.
-- **What may be shown:** only card-on-black loops. Loops in Windows window chrome stay off until
-  Bryce clears each one, and never a loop with sample figures that read as real results
-  (live-number-ticker). Lab copy is first person ("I"); case studies keep "we".
+  (the tile's id), pushed on open so Back closes it; Previous/Next replace it, and a study beyond
+  the featured four opens the full wall. Opening wipes the scrim in on `--ease-travel` while the
+  loop travels from its tile to the stage; notes resolve left to right. Closing carries the scrim
+  out to the right. Enlarge moves the stage to fill the screen. Reduced motion: no travel, and loops
+  start paused on their posters.
+- **What may be shown:** cards on black, and in-product loops in Windows window chrome, which Bryce
+  cleared on Dec 20, 2026. Never a loop whose sample figures read as real results (counting-impact,
+  live-number-ticker; a test holds this). Lab copy is first person ("I"); case studies keep "we".
 - **Builds:** an index of rows under the wall. Every build links to something public that runs or reads.
 
 ### Sharing previews and metadata (December 2026)

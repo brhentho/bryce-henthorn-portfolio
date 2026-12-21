@@ -2,15 +2,20 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync, statSync } from "node:fs"
 import test from "node:test"
 import { PERSON } from "../lib/explore/content.ts"
-import { LAB_BUILDS, LAB_PRINCIPLES, LAB_STUDIES, labHash, labMedia, studyFromHash } from "../lib/portfolio/lab.ts"
+import { LAB_BUILDS, LAB_FEATURED_PER_PRINCIPLE, LAB_PRINCIPLES, LAB_STUDIES, labHash, labMedia, studyFromHash } from "../lib/portfolio/lab.ts"
 
 const file = path => new URL(`../public${path}`, import.meta.url)
 
-test("the Lab's columns are the Approach principles, three studies each", () => {
+test("the Lab's columns are the Approach principles, each with its featured four first", () => {
   assert.deepEqual([...LAB_PRINCIPLES], PERSON.principles.map(item => item.label))
   for (const principle of LAB_PRINCIPLES) {
-    assert.equal(LAB_STUDIES.filter(study => study.principle === principle).length, 3, `${principle} needs three studies`)
+    const column = LAB_STUDIES.filter(study => study.principle === principle)
+    assert.equal(column.filter(study => study.featured).length, LAB_FEATURED_PER_PRINCIPLE, `${principle} needs ${LAB_FEATURED_PER_PRINCIPLE} featured studies`)
+    assert.ok(column.every((study, index) => study.featured === index < LAB_FEATURED_PER_PRINCIPLE), `${principle}: featured studies come first, so Previous and Next follow the wall`)
   }
+  // Study order is column order, so the dialog's Previous and Next walk the wall.
+  const order = LAB_STUDIES.map(study => LAB_PRINCIPLES.indexOf(study.principle))
+  assert.deepEqual(order, [...order].sort((a, b) => a - b))
   assert.equal(new Set(LAB_STUDIES.map(study => study.slug)).size, LAB_STUDIES.length, "Study slugs must be unique")
 })
 
@@ -24,6 +29,13 @@ test("every study ships its wall loop, full loop and poster, light enough for th
     // Fast start: the MP4 index sits before the media data.
     const head = readFileSync(file(media.wall)).subarray(0, 64 * 1024).toString("latin1")
     assert.ok(head.includes("moov"), `${study.slug}: wall loop is not fast-start`)
+  }
+})
+
+test("loops with sample figures that read as real results are never published", () => {
+  for (const slug of ["counting-impact", "live-number-ticker"]) {
+    assert.ok(!LAB_STUDIES.some(study => study.slug === slug), `${slug} shows made-up results`)
+    assert.ok(!existsSync(file(`/lab/${slug}.mp4`)), `${slug} media must not ship`)
   }
 })
 

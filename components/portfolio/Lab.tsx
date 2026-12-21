@@ -19,7 +19,30 @@ const ms = (name: string) => parseFloat(token(name)) || 0
 export function Lab() {
   const [open, setOpen] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const dialog = useRef<LabDialogHandle | null>(null)
+  const wall = useRef<HTMLDivElement>(null)
+
+  // A study beyond the featured four opens the full wall, so its tile is there to return to.
+  const showing = useCallback((index: number | null) => {
+    if (index !== null && !LAB_STUDIES[index].featured) flushSync(() => setExpanded(true))
+    setOpen(index)
+  }, [])
+
+  function toggleAll() {
+    const opening = !expanded
+    flushSync(() => setExpanded(opening))
+    if (!opening) {
+      document.getElementById("lab-studies")?.scrollIntoView({ block: "start" })
+      return
+    }
+    if (reducedMotion()) return
+    // The added studies arrive the way everything else on the page does: left to right behind a clip.
+    wall.current?.querySelectorAll<HTMLElement>("li[data-lab-extra]").forEach((tile, order) => tile.animate([
+      { opacity: .35, clipPath: token("--reveal-clip-hidden") },
+      { opacity: 1, clipPath: token("--reveal-clip-shown") },
+    ], { duration: ms("--duration-enter"), delay: (order % 4) * ms("--stagger-word") * 2, easing: token("--ease-out-expo"), fill: "backwards" }))
+  }
 
   const show = useCallback((index: number, from: HTMLElement | null, push: boolean) => {
     if (push) history.pushState(history.state, "", labHash(LAB_STUDIES[index].slug))
@@ -30,13 +53,16 @@ export function Lab() {
   useEffect(() => {
     const sync = () => {
       const index = studyFromHash(location.hash)
+      if (index >= 0 && !LAB_STUDIES[index].featured) flushSync(() => setExpanded(true))
       if (index >= 0) dialog.current?.open(index, null, false)
       else dialog.current?.dismiss()
     }
-    sync()
+    // Outside the effect's own commit, so the dialog can render its study synchronously.
+    const initial = window.setTimeout(sync)
     window.addEventListener("popstate", sync)
     window.addEventListener("hashchange", sync)
     return () => {
+      window.clearTimeout(initial)
       window.removeEventListener("popstate", sync)
       window.removeEventListener("hashchange", sync)
     }
@@ -57,14 +83,14 @@ export function Lab() {
       </div>
     </div>
 
-    <div className="pf-lab-wall-head" data-pf-reveal="reading">
-      <h3 className="fn-label">Interaction studies</h3>
+    <div className="pf-lab-wall-head" id="lab-studies" data-pf-reveal="reading">
+      <h3 className="fn-label">Interaction studies <span className="pf-lab-count">{String(LAB_STUDIES.length).padStart(2, "0")}</span></h3>
       <button type="button" className="pf-action pf-lab-motion" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
         <span className="pf-action-face"><span className="pf-action-label">{paused ? "Play loops" : "Pause loops"}</span><span className="pf-action-arrow" aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span></span>
       </button>
     </div>
 
-    <div className="pf-lab-wall">
+    <div className="pf-lab-wall" id="lab-wall" ref={wall} data-expanded={expanded || undefined}>
       {LAB_PRINCIPLES.map((principle, column) => {
         const statement = PERSON.principles.find(item => item.label === principle)?.statement
         return <section key={principle} className="pf-lab-column" aria-labelledby={`lab-${principle.toLowerCase()}`}>
@@ -74,9 +100,10 @@ export function Lab() {
           </header>
           <ol>
             {LAB_STUDIES.map((study, index) => study.principle !== principle ? null :
-              <li key={study.slug} id={`lab-${study.slug}`} data-pf-reveal="evidence">
+              <li key={study.slug} id={`lab-${study.slug}`} data-pf-reveal={study.featured ? "evidence" : undefined}
+                data-lab-extra={study.featured ? undefined : ""} hidden={!study.featured && !expanded}>
                 <a className="pf-lab-tile" href={labHash(study.slug)} onClick={event => choose(event, index)} aria-haspopup="dialog">
-                  <span className="pf-lab-frame"><WallVideo study={study} paused={paused} hidden={open !== null} /></span>
+                  <span className="pf-lab-frame" data-frame={study.frame}><WallVideo study={study} paused={paused} hidden={open !== null} /></span>
                   <span className="pf-lab-tile-name"><span className="pf-link-line">{study.name}</span></span>
                   <span className="pf-lab-tile-line">{study.line}</span>
                 </a>
@@ -84,6 +111,12 @@ export function Lab() {
           </ol>
         </section>
       })}
+    </div>
+
+    <div className="pf-lab-more">
+      <button type="button" className="pf-action" aria-expanded={expanded} aria-controls="lab-wall" onClick={toggleAll}>
+        <span className="pf-action-face"><span className="pf-action-label">{expanded ? "Show fewer" : `Show all ${LAB_STUDIES.length} studies`}</span><span className="pf-action-arrow" aria-hidden="true">{expanded ? "↑" : "↓"}</span></span>
+      </button>
     </div>
 
     <div className="pf-lab-builds">
@@ -101,7 +134,7 @@ export function Lab() {
       </ul>
     </div>
 
-    <LabDialog ref={dialog} onIndex={setOpen} />
+    <LabDialog ref={dialog} onIndex={showing} />
   </Chapter>
 }
 
